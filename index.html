@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farah's Digital Workshop · Farah Almejadi</title>
+  <meta name="claude:search" content="A two-mode engineering portfolio styled as a maker's notebook and workshop. Visitors browse a cabinet of invention cards, drag parts onto a virtual workbench, play with an animated sprout, and use a mini terminal, or switch to a clean searchable project archive with case studies. Warm paper, graph-paper grids and handwritten notes; also a developer portfolio and project showcase.">
+
+  <meta name="description" content="A little corner of the internet where ideas become things: embedded systems, web prototypes, AI and fabrication projects by Farah Almejadi, Computer Engineering student at the American University of Kuwait.">
+  <meta name="theme-color" content="#fbf7ef">
+  <meta property="og:title" content="Farah's Digital Workshop">
+  <meta property="og:description" content="Projects made of code, wires and curiosity.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fbf7ef'/%3E%3Cpath d='M32 50V30' stroke='%232b2a33' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 34c-9 0-14-6-14-12 9 0 14 5 14 12zM32 30c0-8 6-13 14-13 0 8-6 13-14 13z' fill='%23a9bfa3' stroke='%232b2a33' stroke-width='3'/%3E%3C/svg%3E">
+
+  <!-- Fonts (self-hosted via jsDelivr / Fontsource). System fallbacks are defined in styles.css. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Apply saved preferences before first paint (no flash). */
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem("workshop.prefs") || "{}");
+        var dark = p.theme ? p.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.className = "mode-" + (p.mode || "explore");
+      } catch (e) { document.documentElement.className = "mode-explore"; }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#/" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" id="brand-gear"></svg>
+        <span class="brand-text"><b>Farah's Workshop</b><span>ideas → things</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="tools">
+        <div class="mode-switch" role="group" aria-label="Viewing mode">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-mode="explore" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><span>Explore</span></button>
+          <button type="button" data-mode="pro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Professional</span></button>
+        </div>
+        <button class="icon-btn" id="btn-terminal" type="button" aria-label="Open terminal" title="Terminal ( ` )" aria-pressed="false"></button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound effects" title="Sound effects" aria-pressed="false"></button>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Toggle dark mode" title="Light / dark"></button>
+        <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <button class="foot-led" id="foot-led" type="button" aria-label="A tiny LED"></button>
+        <span class="muted" id="foot-line">Made of code, wires &amp; curiosity · Kuwait</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#/summary">Portfolio summary</a>
+        <a href="#/timeline">Timeline</a>
+        <a href="#/studio">Studio</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="mascot explore-only" id="mascot" hidden></div>
+  <div id="terminal-root"></div>
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <figure style="margin:0"><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
