@@ -31,7 +31,6 @@ window.PORTFOLIO = {
       "Robotics & embedded systems",
       "Frontend development",
       "AI for real-world operations",
-      "Software quality assurance",
       "3D design & printing"
     ],
     languages: ["Arabic (native)", "English (fluent)"],
@@ -116,15 +115,8 @@ window.PORTFOLIO = {
       { name: "Computer hardware repair & maintenance", level: "applied", note: "diploma" },
       { name: "Network design & testing", level: "applied" },
       { name: "Operating system management", level: "applied" }
-    ]},
-    { group: "Software Quality Assurance", items: [
-      { name: "Functional testing", level: "applied" },
-      { name: "Regression testing", level: "applied" },
-      { name: "Role-based access control testing", level: "applied" },
-      { name: "Data validation", level: "applied" },
-      { name: "Bug reporting", level: "applied" },
-      { name: "Technical documentation", level: "applied" }
     ]}
+
   ],
 
   /* Debugging Diaries — short, true lessons. Add your own. */
@@ -581,29 +573,6 @@ window.PORTFOLIO = {
       notes: "best design award",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
       review: ["role", "contributions"]
-    },
-
-    /* ------------------------------------------------------------------ 16 */
-    {
-      id: "hrs-qa",
-      number: "16",
-      title: "HRS Software Quality Assurance",
-      tagline: "Breaking things on purpose, politely.",
-      summary:
-        "Professional software testing of an HR system: functional validation, regression testing, permissions and role-based access, organisational hierarchy, data imports and technical reporting.",
-      status: "professional",
-      year: null, featured: false,
-      visibility: "private", /* hidden from public views by default */
-      icon: "clipboard", color: "sage",
-      categories: ["Software Quality Assurance"],
-      languages: [], technologies: [], hardware: [],
-      methodology: ["Technical Quality Assurance"],
-      features: ["Functional validation", "Regression testing", "Permissions & RBAC testing", "Organisational hierarchy checks", "Data import validation", "Technical reporting"],
-      context: "", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Functional testing", "Technical validation"], lessons: [], future: [],
-      notes: "",
-      media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["visibility", "year"]
     }
-
   ]
 };

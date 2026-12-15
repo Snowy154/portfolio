@@ -111,7 +111,7 @@ Never add a demo for a project whose real source you don't have.
 There is no backend. `public / internal / private` only controls what this site **shows**; it is **not access control**. Everything in `projects.js` is downloaded by every visitor. Rules:
 
 - Non-public projects are hidden unless "Show internal & private projects on this device" is ticked in the Studio (a local preference).
-- **Never** put confidential employer data, colleague information, internal URLs or proprietary screenshots in `projects.js`, even on a `private` entry. The HRS QA entry contains only the generic description from the brief.
+- **Never** put confidential employer data, colleague information, internal URLs or proprietary screenshots in `projects.js`, even on a `private` entry.
 - For real access control, move to a framework with authentication and serve private entries from a server.
 
 ## Deploying to GitHub Pages
