@@ -255,7 +255,7 @@ window.PORTFOLIO = {
       notes: "",
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
-      demo: null, /* e.g. { type: "iframe", src: "demos/photo-booth/index.html" } */
+      demo: { type: "iframe", src: "demos/photo-booth/gtw_photo_booth.html", camera: true },, /* e.g. { type: "iframe", src: "demos/photo-booth/index.html" } */
       review: ["status", "year", "methodology", "team", "role"]
     },
 
@@ -289,7 +289,7 @@ window.PORTFOLIO = {
       notes: "",
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
-      demo: null,
+      demo: { type: "iframe", src: "demos/code-your-memories/code-your-memories.html", sameOrigin: true },,
       review: ["status", "year", "context", "methodology"]
     },
 
