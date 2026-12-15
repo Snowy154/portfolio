@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Your Photo Booth · Girly Tech Week</title>
+<style>
+:root{
+  --pink:#e0559a; --pink-d:#c23e80; --pink-l:#ffe3f0; --lilac:#9a72d6; --lilac-l:#efe7ff;
+  --mint:#3fa58b; --ink:#4b2a45; --muted:#8c6f88; --line:#f2d9e7; --card:#ffffff;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --round:"Arial Rounded MT Bold","Avenir Next","Segoe UI",system-ui,sans-serif;
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+}
+*{box-sizing:border-box}
+html{background:#fff5fa}
+body{margin:0;min-height:100vh;
+  background:
+    radial-gradient(#f6cfe2 1.2px,transparent 1.6px) 0 0/24px 24px,
+    radial-gradient(circle at 8% 0%,#ffd9ec 0,transparent 38%),
+    radial-gradient(circle at 100% 30%,#ece2ff 0,transparent 40%),
+    linear-gradient(170deg,#fff6fb,#fbf4ff 55%,#fff7f2);
+  background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1.5px solid #efc9dc;background:#fff;color:#8a3d69;padding:9px 15px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.2;box-shadow:0 2px 0 #f3d6e5;transition:transform .12s ease,box-shadow .12s ease,background .12s}
+button:hover:not(:disabled){background:#fff0f7;transform:translateY(-1px);box-shadow:0 3px 0 #efc4da}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 #efc4da}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b98be8;outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#ea5fa3,#b06ad8);color:#fff;border-color:transparent;box-shadow:0 3px 0 #a13f7c}
+button.primary:hover:not(:disabled){background:linear-gradient(135deg,#f06aab,#bb77e0);box-shadow:0 4px 0 #a13f7c}
+button.big{padding:13px 22px;font-size:15px}
+button.ghost{background:transparent;box-shadow:none;border-color:transparent;color:var(--muted)}
+button.ghost:hover:not(:disabled){background:#fff0f7;box-shadow:none}
+button.danger{color:#b2405a;border-color:#f3c6cf}
+.hide{display:none!important}
+
+/* ---------- header ---------- */
+.top{max-width:1480px;margin:18px auto 0;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#ffffffd9;border:1.5px solid var(--line);border-radius:28px;box-shadow:0 10px 30px #c2558a12;position:relative;overflow:hidden;width:calc(100% - 44px)}
+.top::after{content:"♡  ✦  ✿";position:absolute;right:-6px;top:-12px;font-size:64px;color:#fbe1ee;letter-spacing:8px;pointer-events:none;z-index:0}
+.top>*{position:relative;z-index:1}
+.brand{display:inline-flex;gap:6px;align-items:center;background:var(--pink-l);color:var(--pink-d);font:800 11px/1 var(--round);letter-spacing:.12em;padding:7px 11px;border-radius:999px}
+.top h1{margin:9px 0 3px;font:800 clamp(24px,3vw,34px)/1.1 var(--round);background:linear-gradient(90deg,#d9468d,#9a63d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;background:#fff7fb;padding:6px;border-radius:999px;border:1.5px solid var(--line)}
+.step{display:flex;align-items:center;gap:7px;border:0;box-shadow:none;background:transparent;color:#9b7393;padding:8px 14px 8px 8px}
+.step .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f7e3ee;color:#b0457f;font-size:12px}
+.step.done .num{background:#d9f3ea;color:#2f8a72}
+.step.active{background:linear-gradient(135deg,#ea5fa3,#b06ad8);color:#fff;box-shadow:0 3px 0 #a13f7c}
+.step.active .num{background:#fff;color:var(--pink-d)}
+.icon-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:17px}
+
+/* ---------- layout ---------- */
+.layout{max-width:1480px;margin:auto;padding:20px 22px 10px;display:grid;grid-template-columns:minmax(380px,1.1fr) minmax(330px,.9fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:26px;box-shadow:0 10px 34px #b4467f10;overflow:hidden}
+.heading{padding:16px 22px;border-bottom:1.5px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.heading h2{font:800 18px/1.2 var(--round);margin:0}
+.chip{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:#e5f6ef;color:#2c7f68}
+.chip.warn{background:#fff1e3;color:#b0611c}
+.body{padding:18px 22px 22px}
+.muted{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.section-title{display:flex;align-items:center;gap:8px;font:800 12px/1 var(--round);letter-spacing:.08em;text-transform:uppercase;color:#b4699a;margin:22px 0 10px}
+.section-title::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-foot{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.grow{flex:1}
+.tiny{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+code{font-family:var(--mono);font-size:.92em;background:#fbeef5;color:#a23d76;padding:1px 6px;border-radius:6px}
+
+/* palettes */
+.swatch{display:inline-flex;gap:3px;margin-right:4px;vertical-align:-2px}
+.swatch i{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #0000001a}
+
+/* ---------- code editor ---------- */
+.editor-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border-radius:12px 12px 12px 12px;font-family:var(--mono);font-size:12.5px}
+.tab.active{background:#2d2335;color:#ffd3ec;border-color:#2d2335;box-shadow:0 2px 0 #170f1d}
+.color-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px}
+.color-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.color-btn .dot{width:14px;height:14px;border-radius:50%;background:conic-gradient(#ff7eb6,#ffd36e,#7be0b4,#7ab8ff,#c79bff,#ff7eb6);border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+.code-wrap{position:relative;display:flex;height:450px;min-height:240px;resize:vertical;overflow:hidden;border-radius:18px;background:#2d2335;box-shadow:inset 0 0 0 1px #ffffff0d}
+.code-wrap:focus-within{box-shadow:0 0 0 3px #e7b5d6}
+.gutter{margin:0;padding:16px 10px 16px 0;width:46px;flex:none;text-align:right;color:#806b8b;background:#271e2e;font:13px/1.65 var(--mono);overflow:hidden;user-select:none;white-space:pre}
+.code-area{position:relative;flex:1;min-width:0}
+.hl,#editor{position:absolute;inset:0;margin:0;padding:16px 18px 16px 14px;font:13px/1.65 var(--mono);tab-size:2;white-space:pre;border:0;letter-spacing:0;font-variant-ligatures:none;word-wrap:normal}
+.hl{overflow:hidden;color:#f7e9f6;pointer-events:none}
+.hl code{all:unset;white-space:pre;font:inherit}
+#editor{overflow:auto;background:transparent;color:transparent;caret-color:#ffc6e5;resize:none;outline:none;-webkit-text-fill-color:transparent}
+#editor::selection{background:#ff9fd04d}
+.hl .c{color:#a08aa9;font-style:italic}
+.hl .p{color:#c8a7c6}
+.hl .tg{color:#ff8fc8}
+.hl .at{color:#ffd38a}
+.hl .v{color:#a6ecd0}
+.hl .s{color:#ff9bd0}
+.hl .pr{color:#9fd3ff}
+.hl .vl{color:#ffe7ad}
+.hl .hx{color:#ffe7ad;box-shadow:inset 0 -3px 0 var(--sw)}
+.hint{margin-top:10px;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5;background:#ecf8f3;color:#2c705d}
+.hint.bad{background:#fff1e6;color:#a65216}
+
+/* challenges & cheat sheet */
+.challenges{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.challenges li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;padding:9px 12px;border-radius:14px;background:#fff8fb;border:1.5px solid #f8e6ef}
+.challenges li .tick{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #e9bcd3;display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.challenges li.done{background:#effaf5;border-color:#cdeee0}
+.challenges li.done .tick{background:#3fa58b;border-color:#3fa58b}
+.challenges li.done .txt{color:#4f7d70}
+.progress{font:800 12px var(--round);color:var(--pink-d);background:var(--pink-l);padding:4px 9px;border-radius:999px;letter-spacing:0;text-transform:none}
+details.cheats{margin-top:14px;border:1.5px solid var(--line);border-radius:18px;background:#fffafd}
+details.cheats summary{cursor:pointer;list-style:none;padding:13px 16px;font:800 14px var(--round);color:#8a3d69;display:flex;justify-content:space-between;align-items:center}
+details.cheats summary::-webkit-details-marker{display:none}
+details.cheats summary::after{content:"＋";color:var(--pink)}
+details.cheats[open] summary::after{content:"－"}
+.cheat-body{padding:0 16px 16px}
+.cheat-group{font:800 11px var(--round);letter-spacing:.08em;color:#b4699a;text-transform:uppercase;margin:12px 0 7px}
+.cheat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.cheat{border:1.5px solid #f3dfe9;background:#fff;border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:6px}
+.cheat b{font-size:13px}
+.cheat code{display:block;white-space:pre-wrap;font-size:11px;line-height:1.45;background:#fbf2f7;padding:6px 8px;border-radius:8px;color:#8a3d69}
+.cheat button{align-self:flex-start;padding:5px 11px;font-size:12px}
+
+/* ---------- preview ---------- */
+.studio{position:relative;min-height:540px;border-radius:20px;padding:18px 10px;display:flex;justify-content:center;overflow:auto;
+  background:radial-gradient(#ffffff 1.5px,transparent 2px) 0 0/18px 18px,radial-gradient(circle at 20% 15%,#ffe0ef,transparent 45%),linear-gradient(145deg,#fbeefc,#ffeef4)}
+.studio.offstage{position:absolute!important;left:-10000px;top:0;width:640px;pointer-events:none}
+.preview-wrap{position:relative;width:100%}
+.preview{display:block;width:100%;height:520px;border:0;background:transparent}
+#stickerLayer{position:absolute;pointer-events:none;z-index:5}
+#stickerLayer .gtw-sticker{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#stickerLayer .gtw-sticker:active{cursor:grabbing}
+#stickerLayer .gtw-sticker.selected{outline:2px dashed #e0559a;outline-offset:5px}
+.sticker-handle{display:none;position:absolute;right:-17px;bottom:-17px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #e0559a;color:#e0559a;font:700 13px/20px Arial,sans-serif!important;text-align:center;cursor:nwse-resize;box-shadow:0 2px 6px #0002;letter-spacing:0;padding:0}
+#stickerLayer .gtw-sticker.selected .sticker-handle{display:block}
+.preview-note{margin:12px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- camera ---------- */
+.camera-feed{position:relative;background:#2b2232;border-radius:20px;overflow:hidden;aspect-ratio:4/3;margin:14px 0 10px;box-shadow:0 0 0 5px #fff,0 0 0 7px #f3d6e5}
+.camera-feed video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.cam-off{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f6dcef;gap:4px;font-size:34px}
+.cam-off b{font:800 16px var(--round)}
+.cam-off span{font-size:13px;color:#c9a8c4}
+.guide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2.5px dashed #ffffffd9;border-radius:12px;box-shadow:0 0 0 2000px #2a142d59;pointer-events:none;transition:width .25s,height .25s}
+.guide span{position:absolute;left:8px;top:8px;background:#ffffffe6;color:#a23d76;font:800 11px var(--round);padding:4px 8px;border-radius:999px}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 110px/1 var(--round);text-shadow:0 6px 0 #c23e80,0 0 30px #0006}
+.countdown.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.85}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.notice{border-left:4px solid #e58bb7;padding:10px 13px;background:#fff4f9;font-size:13px;color:#7a4f6b;border-radius:8px;line-height:1.55;margin:10px 0 12px}
+.notice.ok{border-color:#58b89a;background:#eefaf5;color:#2f6b5a}
+.notice.err{border-color:#ec9a5b;background:#fff4ea;color:#94501d}
+.timer{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8a3d69;background:#fff7fb;border:1.5px solid #efc9dc;border-radius:999px;padding:4px 6px 4px 12px}
+.timer select{border:0;background:transparent;font-weight:700;color:#8a3d69;cursor:pointer}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.shot{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fbf0f6;border:2px dashed #e8c4d8;display:grid;place-items:center;text-align:center;color:#b98aa9;font:700 12px var(--round)}
+.shot.filled{border:2px solid #fff;box-shadow:0 0 0 1.5px #efcfe0}
+.shot.target{border-color:#e0559a;background:#fff0f7}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .badge{position:absolute;top:6px;left:6px;background:#fff;color:#c23e80;font:800 11px var(--round);border-radius:999px;padding:3px 8px;box-shadow:0 1px 3px #0002}
+.shot-actions{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.shot-actions button{padding:4px 8px;font-size:11px;box-shadow:none;background:#ffffffeb}
+.gallery.drag{outline:3px dashed #e0559a;outline-offset:6px;border-radius:16px}
+
+/* ---------- stickers ---------- */
+.pack-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pack-tabs button.active{background:var(--pink-l);border-color:#e8a9c8;color:var(--pink-d)}
+.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;margin-top:10px}
+.sticker-grid button{height:52px;padding:0;font-size:27px;border-radius:16px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400}
+.sticker-grid.words{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.sticker-grid.words button{height:auto;padding:9px 8px;font:800 13px var(--round);color:#fff;border:2px solid #fff;box-shadow:0 2px 0 #0000001f}
+.word-maker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.word-maker input[type=text]{flex:1;min-width:150px;border:1.5px solid #efc9dc;border-radius:999px;padding:9px 14px;background:#fff;outline:none}
+.word-maker input[type=text]:focus{border-color:#e0559a}
+.color-dots{display:flex;gap:5px}
+.color-dots button{width:26px;height:26px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1.5px #e6c6d7}
+.color-dots button.active{box-shadow:0 0 0 2.5px var(--ink)}
+.sticker-controls{display:grid;gap:12px;padding:14px;border-radius:18px;background:#fff8fb;border:1.5px solid #f8e6ef}
+.sticker-controls.off{opacity:.5;pointer-events:none}
+.sticker-controls label{display:grid;grid-template-columns:70px 1fr 48px;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#8a3d69}
+.sticker-controls input[type=range]{accent-color:#e0559a;width:100%}
+.sticker-controls output{font-size:12px;color:var(--muted);text-align:right}
+
+/* ---------- photo booth machine ---------- */
+.booth-stage{min-height:600px;border-radius:20px;padding:26px 10px 40px;display:flex;justify-content:center;background:radial-gradient(#ffffff 1.5px,transparent 2px) 0 0/18px 18px,linear-gradient(160deg,#fdeefa,#f1ebff)}
+.booth{position:relative;width:310px}
+.machine{position:relative;z-index:2}
+.marquee{background:linear-gradient(180deg,#f07ab3,#d9468d);color:#fff;border-radius:26px 26px 8px 8px;padding:12px 14px 14px;text-align:center;font:900 20px/1 var(--round);letter-spacing:.18em;box-shadow:inset 0 -4px 0 #0000001f;position:relative}
+.marquee small{display:block;font:800 9.5px var(--round);letter-spacing:.3em;margin-top:6px;opacity:.9}
+.bulbs{display:flex;justify-content:space-between;padding:0 4px;margin-bottom:9px}
+.bulbs i{width:9px;height:9px;border-radius:50%;background:#fff6c7;box-shadow:0 0 8px #fff3a1;animation:blink 1.2s infinite}
+.bulbs i:nth-child(even){animation-delay:.6s}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+.face{background:linear-gradient(180deg,#fff,#fff2f8);border:3px solid #f3c7dc;border-top:0;border-radius:0 0 26px 26px;padding:16px 18px 18px;display:grid;justify-items:center;gap:10px}
+.lens{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8d79b8,#2d2140 60%);border:6px solid #f6d5e6;box-shadow:0 0 0 3px #fff}
+.face-label{font:800 10px var(--round);letter-spacing:.25em;color:#c06496}
+.lights{display:flex;gap:6px}
+.lights i{width:8px;height:8px;border-radius:50%;background:#7fdcb9}
+.lights i:nth-child(2){background:#ffd36e}.lights i:nth-child(3){background:#ff8fbf}
+.booth.printing .lights i{animation:blink .4s infinite}
+.slot{width:258px;height:14px;border-radius:999px;background:#3a2b40;box-shadow:inset 0 3px 4px #0008}
+.out{position:relative;width:236px;height:0;margin:-8px auto 0;overflow:hidden;z-index:1}
+.printed{position:absolute;left:50%;bottom:0;width:216px;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #6a2a5233)}
+.printed img{display:block;width:100%;height:auto}
+.develop{position:absolute;inset:0;background:linear-gradient(180deg,#56445a,#3a2d3f);opacity:0;pointer-events:none;border-radius:14px}
+.booth-msg{margin-top:20px;text-align:center;font:800 15px var(--round);color:#a23d76}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:3}
+.burst span{position:absolute;font-size:22px}
+.pill{display:inline-block;background:var(--pink-l);color:var(--pink-d);padding:6px 11px;border-radius:999px;font:800 12px var(--round)}
+.big-actions{display:grid;gap:9px;margin-top:16px}
+.big-actions button{justify-self:stretch}
+.pulse{animation:pulse 1.4s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 8px #e0559a22,0 3px 0 #a13f7c}}
+
+/* ---------- toast & footer ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#3b2440;color:#fff;padding:11px 12px 11px 18px;border-radius:999px;font-size:14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px #3b244055;transition:opacity .2s,transform .2s;z-index:100;max-width:calc(100% - 30px)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:#fff;color:#a23d76;border:0;box-shadow:none;padding:6px 13px}
+.toast:not(:has(button)){padding-right:18px}
+.footer{max-width:1480px;margin:auto;padding:8px 30px 30px;font-size:12px;color:#a08499;text-align:center}
+#printSheet{display:none}
+@media print{
+  @page{margin:.4in}
+  body{background:#fff!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:flex!important;justify-content:center;gap:.3in;padding-top:.3in}
+  #printSheet img{width:2in;height:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media (max-width:980px){.layout{grid-template-columns:1fr;padding:14px}.top{width:calc(100% - 28px)}.code-wrap{height:340px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="stickerCss"></style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <span class="brand">♡ AUK ACM · GIRLY TECH WEEK</span>
+    <h1>Code Your Photo Booth</h1>
+    <p>Design your photo strip with HTML + CSS, snap your photos, decorate, then print it!</p>
+  </div>
+  <div class="top-right">
+    <nav class="steps" aria-label="Workshop steps">
+      <button class="step active" data-step="design"><span class="num">1</span>Design</button>
+      <button class="step" data-step="photos"><span class="num">2</span>Photos</button>
+      <button class="step" data-step="stickers"><span class="num">3</span>Stickers</button>
+      <button class="step" data-step="print"><span class="num">4</span>Print</button>
+    </nav>
+    <button class="icon-btn" id="soundBtn" title="Sound on/off" aria-label="Sound on">🔊</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ LEFT PANEL ============ -->
+  <section class="panel">
+    <div class="heading"><h2 id="leftTitle">✎ Your code studio</h2><span class="chip" id="status" aria-live="polite">Ready!</span></div>
+    <div class="body">
+
+      <!-- STEP 1: DESIGN -->
+      <div id="stage-design" class="stage">
+        <p class="muted">Your photo strip is a tiny website! Change the real <b>HTML</b> (what's on the strip) and <b>CSS</b> (how it looks) below. The preview updates as you type.</p>
+
+        <div class="section-title">Start with a color palette</div>
+        <div class="buttons" id="palettes"></div>
+
+        <div class="section-title">Photo slots</div>
+        <div class="buttons">
+          <button id="addSlot">＋ Add photo #4</button>
+          <button id="removeSlot" class="hide">− Remove photo #4</button>
+        </div>
+        <p class="tiny">You start with 3 photos. Add #4, then #5, one at a time (5 is the maximum). Your strip grows taller each time.</p>
+
+        <div class="section-title">Edit your code</div>
+        <div class="editor-bar">
+          <button class="tab active" data-tab="html">index.html</button>
+          <button class="tab" data-tab="css">style.css</button>
+          <span class="grow"></span>
+          <label class="color-btn" id="colorBtn" title="Click a color code like #ffe4ef in your CSS, then pick a new color"><span class="dot"></span>Color picker<input type="color" id="colorPick" value="#e0559a" aria-label="Color picker"></label>
+        </div>
+        <div class="code-wrap" id="codeWrap">
+          <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+          <div class="code-area">
+            <pre class="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+            <textarea id="editor" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="HTML editor"></textarea>
+          </div>
+        </div>
+        <div class="hint" id="hint">Looking good!</div>
+        <p class="tiny">Tab indents your code. To leave the editor with the keyboard, press <b>Esc</b> and then <b>Tab</b>. Ctrl/⌘ + Z undoes.</p>
+
+        <div class="section-title">Coding challenges <span class="progress" id="progress">0 / 9</span></div>
+        <ul class="challenges" id="challenges"></ul>
+
+        <details class="cheats">
+          <summary>✨ CSS cheat sheet: try a font, style, filter or layout</summary>
+          <div class="cheat-body" id="cheats"></div>
+        </details>
+
+        <div class="row-foot">
+          <button id="resetBtn" class="danger">↺ Reset design</button>
+          <button id="saveCodeBtn">↓ Save my code</button>
+          <button id="loadCodeBtn">↑ Open saved code</button>
+          <input type="file" id="loadInput" accept=".html,text/html" hidden>
+          <span class="grow"></span>
+          <button class="primary" id="designNext">Next: photos →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PHOTOS -->
+      <div id="stage-photos" class="stage hide">
+        <p class="muted">Turn on your camera or upload pictures. Every photo has a countdown, so strike a pose! 💃 The dashed frame shows what will fit in the photo box.</p>
+        <div class="camera-feed">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="cam-off" id="camOff">📷<b>Camera is off</b><span>Click “Turn on camera” below</span></div>
+          <div class="guide hide" id="guide"><span id="guideLabel">Photo 1</span></div>
+          <div class="countdown hide" id="countdown" aria-live="assertive"></div>
+          <div class="flash" id="flash"></div>
+        </div>
+        <div class="notice" id="camMsg">Your photos stay on this laptop. Nothing is uploaded anywhere.</div>
+        <div class="buttons">
+          <button class="primary" id="camBtn">📷 Turn on camera</button>
+          <button id="shootBtn" disabled>📸 Take photo</button>
+          <button id="autoBtn" disabled>✨ Auto booth</button>
+          <button id="uploadBtn">🖼 Upload photos</button>
+          <label class="timer">⏱ <select id="timer" aria-label="Countdown length"><option value="3">3 sec</option><option value="5" selected>5 sec</option><option value="10">10 sec</option></select></label>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <div class="section-title">Your photos <span class="progress" id="shotCount">0 / 3</span></div>
+        <div class="gallery" id="gallery"></div>
+        <p class="tiny">Tip: you can also drag pictures from your computer onto the photo boxes.</p>
+        <div class="row-foot">
+          <button id="photosBack">← Design</button>
+          <span class="grow"></span>
+          <button class="primary" id="photosNext" disabled>Next: stickers →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: STICKERS -->
+      <div id="stage-stickers" class="stage hide">
+        <p class="muted">Click a sticker to add it, then <b>drag it</b> anywhere on your strip. Drag the round <b>↻ handle</b> to resize and spin it.</p>
+        <div class="section-title">Sticker packs</div>
+        <div class="pack-tabs" id="packTabs"></div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+
+        <div class="section-title">Make your own word sticker</div>
+        <div class="word-maker">
+          <input type="text" id="wordText" maxlength="24" placeholder="type anything… e.g. besties 4ever">
+          <div class="color-dots" id="wordColors"></div>
+          <button id="addWord">Add</button>
+        </div>
+
+        <div class="section-title">Selected sticker</div>
+        <div class="sticker-controls off" id="stickerControls">
+          <label>Size <input type="range" id="stSize" min="3" max="60" step="0.5"><output id="stSizeOut"></output></label>
+          <label>Rotate <input type="range" id="stRot" min="-180" max="180" step="1"><output id="stRotOut"></output></label>
+          <div class="buttons">
+            <button id="stDup">⧉ Duplicate</button>
+            <button id="stFront">⬆ Bring to front</button>
+            <button id="stDel" class="danger">🗑 Delete</button>
+          </div>
+        </div>
+        <p class="tiny">Keyboard: arrow keys nudge the selected sticker (hold Shift for bigger steps) and Delete removes it.</p>
+        <div class="row-foot">
+          <button id="stickersBack">← Photos</button>
+          <button id="clearStickers" class="ghost">Clear all stickers</button>
+          <span class="grow"></span>
+          <button class="primary" id="stickersNext">🖨 Print my strip →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: PRINT -->
+      <div id="stage-print" class="stage hide">
+        <span class="pill" id="printPill">✦ Your photo strip is printing</span>
+        <p class="muted" style="margin-top:12px">Your strip combines the code you wrote, your photos and your stickers. Download it to keep it forever 💖</p>
+        <div class="big-actions">
+          <button class="primary big" id="pngBtn">↓ Download my photo strip (PNG)</button>
+          <button id="replayBtn">🖨 Print it again</button>
+          <button id="paperBtn">📄 Print on paper (optional)</button>
+          <button id="saveFinalBtn">↓ Save my code (.html)</button>
+        </div>
+        <div class="notice" id="exportMsg">Warming up the printer…</div>
+        <div class="row-foot">
+          <button id="printBack">← Stickers</button>
+          <button id="printEdit">✎ Edit design</button>
+          <span class="grow"></span>
+          <button id="startOverBtn" class="danger">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT PANEL ============ -->
+  <section class="panel">
+    <div class="heading"><h2 id="rightTitle">♡ Live preview</h2><span class="muted" id="rightHint" style="font-size:13px">Your HTML + CSS, live</span></div>
+    <div class="body" style="position:relative">
+      <div class="studio" id="studio">
+        <div class="preview-wrap" id="previewWrap">
+          <iframe class="preview" id="preview" title="Your photo strip preview" sandbox="allow-same-origin"></iframe>
+          <div id="stickerLayer" class="hide"></div>
+        </div>
+      </div>
+      <div class="booth-stage hide" id="boothStage">
+        <div class="booth" id="booth">
+          <div class="machine">
+            <div class="marquee"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>PHOTO BOOTH<small>GIRLY TECH WEEK</small></div>
+            <div class="face"><div class="lens"></div><div class="lights"><i></i><i></i><i></i></div><div class="face-label">AUK ACM · 2026</div><div class="slot"></div></div>
+          </div>
+          <div class="out" id="out"><div class="printed" id="printed"><img id="printedImg" alt="Your finished photo strip"><div class="develop" id="develop"></div></div></div>
+          <div class="booth-msg" id="boothMsg">Warming up the printer…</div>
+          <div class="burst" id="burst"></div>
+        </div>
+      </div>
+      <p class="preview-note" id="previewNote">Keep 3–5 elements with <code>class="photo"</code>. That's where your pictures go. Everything else is yours to customize!</p>
+    </div>
+  </section>
+</main>
+
+<div class="footer">AUK ACM · Girly Tech Week · Code Your Photo Booth · Works offline: no accounts, no servers, no AI. Your photos never leave this laptop.</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printSheet"></div>
+
+<script>
+'use strict';
+/* =========================================================================
+   Code Your Photo Booth · Girly Tech Week (AUK ACM)
+   One offline file. No libraries, no servers, no AI.
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const MIN = 3, MAX = 5, STORE = 'gtw-photobooth-v4';
+const IS_SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+
+/* ---------------- Starter code (what participants edit) ---------------- */
+const INITIAL_HTML = `<!-- 🎀 This is your photo strip! Everything inside <main class="strip"> ends up in your picture. -->
+<main class="strip">
+
+  <!-- ✨ Change these sparkly symbols! Try ♡ ✿ ★ ☁ ❀ -->
+  <div class="sparkles">✦ ♡ ✦</div>
+
+  <!-- 📝 Rename your photo booth! -->
+  <h1>Your Photo Booth</h1>
+  <p class="subtitle">little moments, big memories</p>
+
+  <!-- 📸 Photo slots: your pictures go in these boxes (3 to 5 of them) -->
+  <div class="photo">PHOTO 01 <span>♡</span></div>
+  <div class="photo">PHOTO 02 <span>✿</span></div>
+  <div class="photo">PHOTO 03 <span>★</span></div>
+
+  <!-- 💌 Write your own caption! -->
+  <p class="caption">made with love ♡</p>
+  <p class="footer-text">GIRLY TECH WEEK · 2026</p>
+
+</main>`;
+
+const INITIAL_CSS = `/* 🎨 YOUR COLORS: change these and watch everything update! */
+:root {
+  --background: #ffe4ef;  /* 🌸 strip background */
+  --accent: #d94f8f;      /* 💖 borders, sparkles & labels */
+  --photo: #fff9fc;       /* 🤍 empty photo boxes */
+  --ink: #6b3456;         /* ✏️ text color */
+}
+
+/* 🖥️ The page around your strip (best to keep this!) */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  color: var(--ink);
+}
+
+/* 🎀 YOUR PHOTO STRIP: it grows taller with every photo! */
+.strip {
+  width: 260px;
+  padding: 18px 16px 16px;
+  /* 🎨 Change your background color here! */
+  background-color: var(--background);
+  /* 💖 Try dotted, dashed or double instead of solid! */
+  border: 3px solid var(--accent);
+  /* 🍬 Make the corners rounder! */
+  border-radius: 18px;
+  text-align: center;
+}
+
+/* ✨ Sparkly decorations */
+.sparkles {
+  color: var(--accent);
+  letter-spacing: 12px;
+}
+
+/* 📝 Title: try a new font-family! */
+h1 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 8px 0 2px;
+}
+
+.subtitle {
+  font-size: 11px;
+  margin: 0 0 14px;
+}
+
+/* 📸 PHOTO BOXES */
+.photo {
+  /* 📏 Make your photos taller or shorter! */
+  height: 110px;
+  /* ↕️ Space between photos */
+  margin: 10px 0;
+  background-color: var(--photo);
+  border: 2px dashed var(--accent);
+  /* 💖 Make your photo corners rounder! */
+  border-radius: 12px;
+  color: var(--accent);
+  font: bold 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.photo span { font-size: 24px; }
+
+/* 🌈 Bonus: give your photos a filter! Try grayscale(1) or sepia(0.6) */
+.photo img {
+  filter: none;
+}
+
+/* 💌 Caption & footer */
+.caption {
+  font-size: 18px;
+  font-style: italic;
+  margin: 14px 0 4px;
+}
+.footer-text {
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+`;
+
+/* ---------------- System CSS (added automatically, not shown to participants) ---------------- */
+const STICKER_CSS = `.gtw-sticker{position:absolute!important;line-height:1!important;white-space:nowrap!important;margin:0!important;padding:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;color:#000;text-shadow:none;background:none;border:0;border-radius:0;box-shadow:none;filter:none}
+.gtw-sticker.word{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-weight:800;color:#fff;background:var(--c,#e0559a);padding:.38em .75em .36em;border-radius:999px;border:.14em solid #fff;box-shadow:0 .14em 0 rgba(0,0,0,.14)}`;
+const PHOTO_CSS = `
+/* ---- Photo booth rules (added automatically) ---- */
+.strip{position:relative}
+.photo.has-picture{position:relative!important;font-size:0!important;overflow:hidden!important}
+.photo.has-picture>*:not(img.booth-picture){display:none!important}
+.photo.has-picture>img.booth-picture{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;margin:0!important;padding:0!important;border-radius:inherit!important;max-width:none!important;max-height:none!important}
+.photo.has-picture>img.booth-picture.flipped{transform:scaleX(-1)}
+.booth-sticker-layer{position:absolute!important;inset:0!important;pointer-events:none!important;container-type:inline-size;overflow:visible!important;z-index:50!important;margin:0!important;padding:0!important;border:0!important;background:none!important;grid-column:auto!important;transform:none!important}
+${STICKER_CSS}`;
+$('stickerCss').textContent = STICKER_CSS;
+
+const PALETTES = {
+  'Pink Pop':      ['#ffe4ef', '#d94f8f', '#fff9fc', '#6b3456'],
+  'Lavender':      ['#efe6ff', '#8a63c9', '#fcfaff', '#4f3a78'],
+  'Mint Mood':     ['#ddf6ec', '#2f9a80', '#f7fffb', '#25584c'],
+  'Cloud Nine':    ['#e1efff', '#4d86c9', '#fafdff', '#2f5277'],
+  'Peachy':        ['#ffe8dc', '#e0704f', '#fffaf6', '#7a3e2b'],
+  'Lemonade':      ['#fff6cf', '#c99200', '#fffdf2', '#6b5212'],
+};
+const PALETTE_ICONS = {'Pink Pop':'🎀','Lavender':'✿','Mint Mood':'☘','Cloud Nine':'☁','Peachy':'🍑','Lemonade':'🍋'};
+
+const PACKS = {
+  'Cute':  ['🎀','💖','✨','🌸','🦋','⭐','🌷','💌','🧸','🌈','💕','👑','🐰','☁️','💫','🍓','🌼','🐱'],
+  'Tech':  ['💻','👩‍💻','⌨️','🖱️','💾','📸','🤖','🔌','🧠','⚡','🚀','🛠️','📱','🎧','🧩','✅','🔒','🌐'],
+  'Sweet': ['🍰','🧁','🍩','🍬','🍭','🍪','🍦','🍒','🍑','🍉','☕','🍫','🍡','🎂','🥞','🍋'],
+  'Words': ['besties','so cute!','girly tech week','code queen','xoxo','</> with ♡','hello world','AUK ACM','cutie','say cheese!','ctrl + love','2026'],
+};
+const WORD_COLORS = ['#e0559a','#9a72d6','#3fa58b','#4f8fd6','#f08a5d','#e2a500','#4b2a45'];
+
+/* ---------------- Cheat sheet ---------------- */
+const CHEATS = [
+  ['Fonts', [
+    ['Handwritten', 'h1 {\n  font-family: "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;\n}'],
+    ['Fancy script', 'h1 {\n  font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;\n}'],
+    ['Typewriter', 'h1 {\n  font-family: "Courier New", Courier, monospace;\n}'],
+    ['Bold & loud', 'h1 {\n  font-family: Impact, "Arial Black", sans-serif;\n  letter-spacing: 1px;\n}'],
+    ['Soft & round', 'h1 {\n  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;\n}'],
+    ['Elegant', 'h1 {\n  font-family: "Palatino Linotype", Palatino, serif;\n  font-style: italic;\n}'],
+  ]],
+  ['Styles', [
+    ['Gradient strip', '.strip {\n  background: linear-gradient(160deg, #ffe4ef, #e9dcff);\n}'],
+    ['Polka dots', '.strip {\n  background-image: radial-gradient(#ffffff 2px, transparent 2px);\n  background-size: 16px 16px;\n}'],
+    ['Dotted border', '.strip {\n  border: 4px dotted var(--accent);\n}'],
+    ['Polaroid photos', '.photo {\n  border: 6px solid white;\n  border-radius: 4px;\n  box-shadow: 0 3px 0 var(--accent);\n}'],
+    ['Round photos', '.photo {\n  border-radius: 60px;\n}'],
+  ]],
+  ['Photo filters', [
+    ['Black & white', '.photo img {\n  filter: grayscale(1);\n}'],
+    ['Vintage', '.photo img {\n  filter: sepia(0.6) saturate(1.3);\n}'],
+    ['Dreamy', '.photo img {\n  filter: brightness(1.1) contrast(0.9) saturate(1.4);\n}'],
+  ]],
+  ['Layouts', [
+    ['2-column grid', '.strip {\n  width: 380px;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  column-gap: 10px;\n}\n.strip > *:not(.photo) {\n  grid-column: 1 / -1;\n}'],
+    ['Tilted photos', '.photo:nth-child(odd) { transform: rotate(-2deg); }\n.photo:nth-child(even) { transform: rotate(2deg); }'],
+  ]],
+];
+
+/* ---------------- Challenges (checked automatically) ---------------- */
+const stripComments = s => s.replace(/\/\*[\s\S]*?\*\//g, '');
+const cssValue = (src, prop) => { const m = new RegExp('--' + prop + '\\s*:\\s*([^;}\\n]+)').exec(stripComments(src)); return m ? m[1].trim().toLowerCase() : null; };
+const allValues = (src, prop) => (stripComments(src).match(new RegExp('(^|[\\s;{])' + prop + '\\s*:\\s*[^;}]+', 'g')) || []).map(s => s.replace(/\s+/g, ' ').trim()).sort().join('|');
+const textOf = (d, sel) => { const el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; };
+let INIT = null;
+const CHALLENGES = [
+  ['📝 Rename your photo booth: edit the <code>&lt;h1&gt;</code> in HTML', d => { const t = textOf(d, 'h1'); return t !== null && t !== '' && t !== 'Your Photo Booth'; }],
+  ['💌 Write your own <code>caption</code>', d => { const t = textOf(d, '.caption'); return t !== null && t !== '' && t !== 'made with love ♡'; }],
+  ['✨ Swap the <code>sparkles</code> for your own symbols', d => { const t = textOf(d, '.sparkles'); return t !== null && t !== '✦ ♡ ✦'; }],
+  ['🎨 Change <code>--background</code> or <code>--accent</code> (try the color picker!)', () => cssValue(css, 'background') !== INIT.bg || cssValue(css, 'accent') !== INIT.ac],
+  ['🔤 Give your title a new <code>font-family</code>', () => allValues(css, 'font-family') !== INIT.ff],
+  ['🍬 Change a <code>border-radius</code> or <code>border</code> style', () => allValues(css, 'border-radius') !== INIT.br || allValues(css, 'border') !== INIT.bd],
+  ['📸 Add photo slot #4 (button or copy a <code>class="photo"</code> line)', d => d.querySelectorAll('.photo').length >= 4],
+  ['🌈 Add a photo <code>filter</code> like <code>grayscale(1)</code>', () => /filter\s*:\s*(?!none\s*[;}])[a-z]/i.test(stripComments(css))],
+  ['🧩 Bonus: try a grid layout with <code>grid-template-columns</code>', () => /grid-template-columns\s*:/i.test(stripComments(css))],
+];
+
+/* ---------------- State ---------------- */
+let html = INITIAL_HTML, css = INITIAL_CSS, tab = 'html', stage = 'design';
+let shots = Array(MAX).fill(null);         // {src, flip}
+let stickers = [];                          // {id,type,text,color,x,y,size,rot}
+let selectedId = null, wordColor = WORD_COLORS[0], pack = 'Cute';
+let stream = null, busy = false, boothRunning = false, cancelShots = false;
+let renderTimer = 0, saveTimer = 0, pngData = null, pngSeq = 0, printSeq = 0;
+let soundOn = true, uploadTarget = null, doneSet = new Set(), everDone = new Set(), quotaWarned = false, booted = false;
+const frame = $('preview'), editor = $('editor');
+
+/* ---------------- Helpers ---------------- */
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+let parsedFor = null, parsedDoc = null;
+function doc() { if (parsedFor !== html) { parsedDoc = new DOMParser().parseFromString(html, 'text/html'); parsedFor = html; } return parsedDoc; }
+const slotCount = () => doc().querySelectorAll('.photo').length;
+const filledCount = () => shots.slice(0, Math.min(slotCount(), MAX)).filter(Boolean).length;
+
+let toastTimer = 0;
+function toast(msg, action) {
+  const t = $('toast'); t.replaceChildren();
+  const span = document.createElement('span'); span.textContent = msg; t.append(span);
+  if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { t.classList.remove('show'); action.fn(); }; t.append(b); }
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), action ? 9000 : 3800);
+}
+
+/* ---------------- Sound (tiny synth, no files) ---------------- */
+let actx = null;
+function ac() { if (!soundOn) return null; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; } catch (e) { return null; } }
+function tone(freq, dur, type = 'sine', vol = .08, when = 0) {
+  const a = ac(); if (!a) return; const t = a.currentTime + when;
+  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+function shutter() {
+  const a = ac(); if (!a) return; const len = a.sampleRate * .12, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const s = a.createBufferSource(), g = a.createGain(); g.gain.value = .25; s.buffer = buf; s.connect(g).connect(a.destination); s.start();
+}
+function chime() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, .5, 'triangle', .07, i * .09)); }
+function printerSound(ms) {
+  const a = ac(); if (!a) return; const t = a.currentTime;
+  const o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+  o.type = 'sawtooth'; o.frequency.value = 95; lfo.type = 'square'; lfo.frequency.value = 11; lg.gain.value = .025;
+  lfo.connect(lg).connect(g.gain); g.gain.setValueAtTime(.03, t); g.gain.setValueAtTime(.03, t + ms / 1000 - .05); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+  const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+  o.connect(f).connect(g).connect(a.destination); o.start(t); lfo.start(t); o.stop(t + ms / 1000 + .05); lfo.stop(t + ms / 1000 + .05);
+}
+$('soundBtn').onclick = () => { soundOn = !soundOn; $('soundBtn').textContent = soundOn ? '🔊' : '🔇'; $('soundBtn').setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off'); try { localStorage.setItem(STORE + '-sound', soundOn ? '1' : '0'); } catch (e) {} if (soundOn) tone(880, .12); };
+
+/* =========================================================================
+   Building the strip document (preview, export and saving all use this)
+   ========================================================================= */
+function stickerNode(d, s) {
+  const el = d.createElement('div');
+  el.className = 'gtw-sticker ' + (s.type === 'word' ? 'word' : 'emoji');
+  el.textContent = s.text;
+  el.style.cssText = `left:${(s.x * 100).toFixed(3)}%;top:${(s.y * 100).toFixed(3)}%;font-size:${(s.size * 100).toFixed(3)}cqw;transform:translate(-50%,-50%) rotate(${s.rot.toFixed(1)}deg);` + (s.type === 'word' ? `--c:${s.color};` : '');
+  return el;
+}
+function buildBody(withStickers) {
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  d.querySelectorAll('script,iframe,object,embed,base,frame,frameset').forEach(n => n.remove());
+  d.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => { if (/^on/i.test(a.name)) el.removeAttribute(a.name); }));
+  const headStyles = [...d.head.querySelectorAll('style')].map(s => s.outerHTML).join('');
+  [...d.querySelectorAll('.photo')].forEach((slot, i) => {
+    slot.querySelectorAll('img.booth-picture').forEach(n => n.remove());
+    const shot = i < MAX ? shots[i] : null;
+    if (shot) {
+      slot.classList.add('has-picture');
+      const img = d.createElement('img'); img.className = 'booth-picture' + (shot.flip ? ' flipped' : ''); img.alt = 'Photo ' + (i + 1); img.src = shot.src;
+      slot.appendChild(img);
+    } else slot.classList.remove('has-picture');
+  });
+  if (withStickers && stickers.length) {
+    const strip = d.querySelector('.strip');
+    if (strip) { const layer = d.createElement('div'); layer.className = 'booth-sticker-layer'; stickers.forEach(s => layer.appendChild(stickerNode(d, s))); strip.appendChild(layer); }
+  }
+  return headStyles + d.body.innerHTML;
+}
+function composed({ withStickers = true, source = false } = {}) {
+  const src = source ? `\n<script type="application/json" id="booth-source">${JSON.stringify({ app: 'gtw-photobooth', v: 4, html, css, stickers }).replace(/</g, '\\u003c')}<\/script>` : '';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Photo Booth · Girly Tech Week</title><style>\n' +
+    css.replace(/<\/style/gi, '<\\/style') + '\n</style><style>' + PHOTO_CSS + '</style></head><body>' + buildBody(withStickers) + src + '</body></html>';
+}
+
+/* ---------------- Rendering the live preview ---------------- */
+function render() {
+  clearTimeout(renderTimer);
+  pngData = null;
+  frame.srcdoc = composed({ withStickers: stage !== 'stickers' });
+  updateStatus(); checkChallenges(); syncSlotButtons();
+}
+function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 260); }
+function renderAndWait() {
+  return new Promise(resolve => {
+    const done = () => { clearTimeout(t); requestAnimationFrame(() => requestAnimationFrame(resolve)); };
+    const t = setTimeout(done, 2500);
+    frame.addEventListener('load', done, { once: true });
+    render();
+  });
+}
+function fitFrame() {
+  try {
+    const d = frame.contentDocument, strip = d && d.querySelector('.strip');
+    const h = strip ? Math.ceil(strip.getBoundingClientRect().height) + 90 : Math.ceil(d.body.scrollHeight) + 40;
+    frame.style.height = Math.max(500, h) + 'px';
+  } catch (e) {}
+}
+frame.addEventListener('load', () => {
+  fitFrame();
+  requestAnimationFrame(() => { if (stage === 'stickers') layoutStickers(); if (stage === 'photos') updateGuide(); });
+});
+window.addEventListener('resize', () => { if (stage === 'stickers') layoutStickers(); });
+
+/* ---------------- Status + beginner hints ---------------- */
+function lint() {
+  const d = doc(), n = d.querySelectorAll('.photo').length, strip = d.querySelector('.strip');
+  const c = stripComments(css), open = (c.match(/{/g) || []).length, close = (c.match(/}/g) || []).length;
+  if (!strip) return { bad: true, msg: 'I can\'t find <code>class="strip"</code>. Your photo strip needs it! (Ctrl/⌘ + Z or “Reset design” brings it back.)' };
+  if (n < MIN) return { bad: true, msg: `You have ${n} photo slot${n === 1 ? '' : 's'}. Keep at least 3 elements with <code>class="photo"</code>.` };
+  if (n > MAX) return { bad: true, msg: `You have ${n} photo slots. 5 is the maximum, so remove one <code>class="photo"</code> box.` };
+  if (open > close) return { bad: true, msg: 'Your CSS has a <code>{</code> without a matching <code>}</code>. Check the end of the rule you just edited.' };
+  if (close > open) return { bad: true, msg: 'Your CSS has an extra <code>}</code>. Every <code>{</code> needs exactly one <code>}</code>.' };
+  return { bad: false, msg: '✓ Looking good! Your preview is live. Keep experimenting ✨' };
+}
+function updateStatus() {
+  const L = lint(), chip = $('status'), n = slotCount();
+  $('hint').innerHTML = L.msg; $('hint').classList.toggle('bad', L.bad);
+  let text = '', warn = false;
+  if (stage === 'design') { text = L.bad ? '⚠ Check the hint below' : '✓ Preview updated'; warn = L.bad; }
+  else if (stage === 'photos') { const f = filledCount(); text = `${f} / ${n} photos`; warn = f < n; }
+  else if (stage === 'stickers') { text = `${stickers.length} sticker${stickers.length === 1 ? '' : 's'}`; }
+  else text = '✦ Printed!';
+  chip.textContent = text; chip.classList.toggle('warn', warn);
+}
+function checkChallenges(silent) {
+  const d = doc(); let count = 0; const ul = $('challenges');
+  if (!ul.children.length) CHALLENGES.forEach(([label]) => { const li = document.createElement('li'); li.innerHTML = '<span class="tick">✓</span><span class="txt">' + label + '</span>'; ul.append(li); });
+  CHALLENGES.forEach(([label, test], i) => {
+    let ok = false; try { ok = !!test(d); } catch (e) {}
+    ul.children[i].classList.toggle('done', ok);
+    if (ok) { count++; if (!everDone.has(i) && booted && !silent && stage === 'design') { toast('🎉 Challenge complete: ' + label.replace(/<[^>]+>/g, '').replace(/&lt;|&gt;/g, '')); tone(1175, .18, 'triangle', .06); tone(1568, .25, 'triangle', .06, .1); } doneSet.add(i); everDone.add(i); }
+    else doneSet.delete(i);
+  });
+  $('progress').textContent = `${count} / ${CHALLENGES.length}`;
+}
+
+/* =========================================================================
+   Code editor: highlighting, line numbers, Tab & Enter helpers
+   ========================================================================= */
+const span = (c, t) => '<span class="' + c + '">' + esc(t) + '</span>';
+function hlTag(t) {
+  const m = /^(<\/?)([a-zA-Z][\w-]*)([\s\S]*?)(\/?>)?$/.exec(t);
+  if (!m) return esc(t);
+  let out = span('p', m[1]) + span('tg', m[2]);
+  const re = /(\s+)|([^\s=]+)(?:(\s*=\s*)("[^"]*"?|'[^']*'?|[^\s]+)?)?/g; let a;
+  while ((a = re.exec(m[3]))) {
+    if (!a[0]) { re.lastIndex++; continue; }
+    if (a[1]) out += a[1];
+    else { out += span('at', a[2]); if (a[3] !== undefined) out += span('p', a[3]); if (a[4] !== undefined) out += span('v', a[4]); }
+  }
+  return out + (m[4] ? span('p', m[4]) : '');
+}
+function hlHTML(src) {
+  let out = '', last = 0, m; const re = /<!--[\s\S]*?(?:-->|$)|<\/?[a-zA-Z][^<>]*>?/g;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)) + (m[0].startsWith('<!--') ? span('c', m[0]) : hlTag(m[0]));
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+function hlValue(t) {
+  return t.split(/(#[0-9a-fA-F]{3,8}\b)/).map(p => /^#[0-9a-fA-F]{3,8}$/.test(p) ? '<span class="hx" style="--sw:' + p + '">' + p + '</span>' : (p ? span('vl', p) : '')).join('');
+}
+function hlCSS(src) {
+  const next = new Array(src.length + 1); let nx = '';
+  for (let i = src.length - 1; i >= 0; i--) { const ch = src[i]; if (ch === '{' || ch === ';' || ch === '}') nx = ch; next[i] = nx; }
+  let out = '', depth = 0, afterColon = false, m;
+  const re = /\/\*[\s\S]*?(?:\*\/|$)|"[^"\n]*"?|'[^'\n]*'?|[{};:]|[^{};:"'\/]+|\//g;
+  while ((m = re.exec(src))) {
+    const t = m[0]; if (!t) { re.lastIndex++; continue; }
+    if (t.startsWith('/*')) { out += span('c', t); continue; }
+    if (t === '{') { depth++; afterColon = false; out += span('p', t); continue; }
+    if (t === '}') { depth = Math.max(0, depth - 1); afterColon = false; out += span('p', t); continue; }
+    if (t === ';') { afterColon = false; out += span('p', t); continue; }
+    const sel = depth === 0 || next[m.index] === '{';
+    if (t === ':') { if (sel) out += span('s', t); else if (afterColon) out += span('vl', t); else { afterColon = true; out += span('p', t); } continue; }
+    out += sel ? span('s', t) : afterColon ? hlValue(t) : span('pr', t);
+  }
+  return out;
+}
+function updateHL() {
+  const v = editor.value;
+  $('hlCode').innerHTML = (tab === 'html' ? hlHTML(v) : hlCSS(v)) + '\n ';
+  const lines = v.split('\n').length; let g = ''; for (let i = 1; i <= lines; i++) g += i + '\n';
+  $('gutter').textContent = g + ' ';
+  syncScroll();
+}
+function syncScroll() { const hl = document.querySelector('.hl'); hl.scrollTop = editor.scrollTop; hl.scrollLeft = editor.scrollLeft; $('gutter').scrollTop = editor.scrollTop; }
+editor.addEventListener('scroll', syncScroll);
+function setEditor() {
+  editor.value = tab === 'html' ? html : css;
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  editor.setAttribute('aria-label', tab === 'html' ? 'HTML editor' : 'CSS editor');
+  updateHL();
+}
+function onEditorChange() {
+  if (tab === 'html') html = editor.value; else css = editor.value;
+  updateHL(); scheduleRender(); save();
+  updateStatus(); syncSlotButtons();
+}
+editor.addEventListener('input', onEditorChange);
+function insertText(str) {
+  editor.focus();
+  let ok = false; try { ok = document.execCommand('insertText', false, str); } catch (e) {}
+  if (!ok) { editor.setRangeText(str, editor.selectionStart, editor.selectionEnd, 'end'); onEditorChange(); }
+}
+let escPressed = false;
+editor.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { escPressed = true; return; }
+  if (e.key === 'Tab' && escPressed) { escPressed = false; return; }
+  escPressed = false;
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (e.shiftKey) {
+      const v = editor.value, ls = v.lastIndexOf('\n', editor.selectionStart - 1) + 1, sp = /^ {1,2}/.exec(v.slice(ls));
+      if (sp) { const pos = editor.selectionStart; editor.setSelectionRange(ls, ls + sp[0].length); insertText(''); editor.setSelectionRange(Math.max(ls, pos - sp[0].length), Math.max(ls, pos - sp[0].length)); }
+    } else insertText('  ');
+  } else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const v = editor.value, pos = editor.selectionStart, ls = v.lastIndexOf('\n', pos - 1) + 1;
+    let indent = /^[ \t]*/.exec(v.slice(ls))[0];
+    if (/\{\s*$/.test(v.slice(ls, pos)) || /<(main|div|section|header|footer|ul|ol|nav|article)\b[^>]*>\s*$/i.test(v.slice(ls, pos))) indent += '  ';
+    e.preventDefault(); insertText('\n' + indent);
+  }
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; setEditor(); });
+
+/* Color picker: replaces the color code where your cursor is */
+let colorTarget = null;
+function hexAt(text, pos) {
+  const re = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g; let m;
+  while ((m = re.exec(text))) if (pos >= m.index && pos <= m.index + m[0].length) return { start: m.index, end: m.index + m[0].length, value: m[0] };
+  return null;
+}
+const normHex = h => { h = h.slice(1); if (h.length <= 4) h = h.slice(0, 3).split('').map(c => c + c).join(''); return '#' + h.slice(0, 6).toLowerCase(); };
+$('colorPick').addEventListener('click', () => {
+  const h = hexAt(editor.value, editor.selectionStart);
+  colorTarget = h ? { start: h.start, end: h.end } : { start: editor.selectionStart, end: editor.selectionEnd };
+  if (h) $('colorPick').value = normHex(h.value);
+  else toast(tab === 'css' ? 'Tip: click on a color code like #ffe4ef in your CSS first, and the picker will change it!' : 'Tip: switch to style.css and click on a color code like #ffe4ef first.');
+});
+$('colorPick').addEventListener('input', () => {
+  if (!colorTarget) colorTarget = { start: editor.selectionStart, end: editor.selectionEnd };
+  const v = $('colorPick').value, val = editor.value;
+  editor.value = val.slice(0, colorTarget.start) + v + val.slice(colorTarget.end);
+  colorTarget.end = colorTarget.start + v.length;
+  editor.setSelectionRange(colorTarget.end, colorTarget.end);
+  onEditorChange();
+});
+$('colorPick').addEventListener('change', () => { colorTarget = null; });
+
+/* Palettes */
+function applyPalette(name) {
+  const [bg, acc, ph, ink] = PALETTES[name], map = { background: bg, accent: acc, photo: ph, ink };
+  let changed = 0;
+  for (const k in map) {
+    const re = new RegExp('(--' + k + '\\s*:\\s*)([^;}\\n]+?)(\\s*[;}\\n])');
+    if (re.test(css)) { css = css.replace(re, (_, a, b, c) => a + map[k] + c); changed++; }
+  }
+  if (!changed) { toast('I couldn\'t find --background / --accent in your CSS. “Reset design” brings them back.'); return; }
+  setEditor(); render(); save();
+}
+Object.keys(PALETTES).forEach(name => {
+  const b = document.createElement('button');
+  b.innerHTML = '<span class="swatch">' + PALETTES[name].slice(0, 2).map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' + PALETTE_ICONS[name] + ' ' + name;
+  b.onclick = () => applyPalette(name); $('palettes').append(b);
+});
+
+/* Cheat sheet */
+CHEATS.forEach(([group, items]) => {
+  const h = document.createElement('div'); h.className = 'cheat-group'; h.textContent = group; $('cheats').append(h);
+  const list = document.createElement('div'); list.className = 'cheat-list';
+  items.forEach(([name, code]) => {
+    const c = document.createElement('div'); c.className = 'cheat';
+    c.innerHTML = '<b></b><code></code><button>Try it ✨</button>';
+    c.querySelector('b').textContent = name; c.querySelector('code').textContent = code;
+    c.querySelector('button').onclick = () => {
+      const block = `\n/* ✨ From the cheat sheet: ${name} */\n${code}\n`;
+      css = css.replace(/\s*$/, '\n') + block;
+      tab = 'css'; setEditor(); render(); save();
+      const start = css.length - block.length + 1;
+      editor.focus(); editor.setSelectionRange(start, css.length); editor.scrollTop = editor.scrollHeight;
+      toast(`Added “${name}” to the bottom of style.css. Change the values and make it yours!`);
+    };
+    list.append(c);
+  });
+  $('cheats').append(list);
+});
+
+/* =========================================================================
+   Photo slots (#4 and #5)
+   ========================================================================= */
+function syncSlotButtons() {
+  const n = slotCount(), add = $('addSlot'), rem = $('removeSlot');
+  add.classList.toggle('hide', n >= MAX);
+  add.disabled = n < MIN;
+  add.textContent = n < MIN ? '＋ Needs 3 photo slots first' : `＋ Add photo #${n + 1}`;
+  rem.classList.toggle('hide', n <= MIN || n > MAX);
+  rem.textContent = `− Remove photo #${n}`;
+}
+function changeSlots(dir) {
+  const d = doc(), slots = [...d.querySelectorAll('.photo')], n = slots.length;
+  if (dir > 0 && (n < MIN || n >= MAX)) return;
+  if (dir < 0 && (n <= MIN || n > MAX)) return;
+  const last = slots[n - 1], src = last.outerHTML, idx = html.lastIndexOf(src);
+  if (dir > 0) {
+    const icons = ['♡', '✿', '★', '☁', '✦'];
+    const block = `<div class="photo">PHOTO ${String(n + 1).padStart(2, '0')} <span>${icons[n % 5]}</span></div>`;
+    if (idx >= 0) {
+      const ls = html.lastIndexOf('\n', idx) + 1, indent = /^[ \t]*/.exec(html.slice(ls, idx))[0], end = idx + src.length;
+      html = html.slice(0, end) + '\n' + indent + block + html.slice(end);
+    } else { const t = d.createElement('template'); t.innerHTML = block; last.after(t.content); html = [...d.head.querySelectorAll('style')].map(s => s.outerHTML).join('') + d.body.innerHTML; parsedFor = null; }
+  } else {
+    if (idx >= 0) { let start = idx; const nl = html.lastIndexOf('\n', idx - 1); if (nl >= 0 && /^\s*$/.test(html.slice(nl, idx))) start = nl; html = html.slice(0, start) + html.slice(idx + src.length); }
+    else { last.remove(); html = [...d.head.querySelectorAll('style')].map(s => s.outerHTML).join('') + d.body.innerHTML; parsedFor = null; }
+    if (shots[n - 1]) toast(`Removed photo slot #${n}. Its picture is kept in case you add the slot back.`);
+  }
+  if (tab === 'html') { const st = editor.scrollTop; setEditor(); editor.scrollTop = st; syncScroll(); }
+  render(); updateGallery(); save();
+}
+$('addSlot').onclick = () => changeSlots(1);
+$('removeSlot').onclick = () => changeSlots(-1);
+
+/* =========================================================================
+   Stages
+   ========================================================================= */
+const ORDER = ['design', 'photos', 'stickers', 'print'];
+function gate(s) {
+  const k = ORDER.indexOf(s); if (k < 1) return null;
+  const d = doc(), n = slotCount();
+  if (!d.querySelector('.strip')) return 'Your HTML needs an element with class="strip" first.';
+  if (n < MIN || n > MAX) return `Use 3, 4 or 5 elements with class="photo" (you have ${n}).`;
+  if (k >= 2 && filledCount() < n) { const left = n - filledCount(); return `Fill all your photo slots first. ${left} to go! 📸`; }
+  return null;
+}
+function goStage(s) {
+  const err = gate(s); if (err) { toast(err); return; }
+  if (stage === 'photos' && s !== 'photos') { cancelShots = true; stopCamera(); }
+  stage = s;
+  ORDER.forEach(k => $('stage-' + k).classList.toggle('hide', k !== s));
+  document.querySelectorAll('.step').forEach(b => { const k = ORDER.indexOf(b.dataset.step); b.classList.toggle('active', b.dataset.step === s); b.classList.toggle('done', k < ORDER.indexOf(s)); });
+  $('leftTitle').textContent = { design: '✎ Your code studio', photos: '📷 Photo studio', stickers: '🎀 Sticker studio', print: '🖨 Your finished strip' }[s];
+  $('rightTitle').textContent = { design: '♡ Live preview', photos: '♡ Live preview', stickers: '♡ Decorate your strip', print: '♡ The photo booth' }[s];
+  $('rightHint').textContent = { design: 'Your HTML + CSS, live', photos: 'Photos appear as you take them', stickers: 'Drag stickers anywhere', print: 'Printing…' }[s];
+  $('previewNote').classList.toggle('hide', s !== 'design');
+  $('stickerLayer').classList.toggle('hide', s !== 'stickers');
+  $('studio').classList.toggle('offstage', s === 'print');
+  $('boothStage').classList.toggle('hide', s !== 'print');
+  if (s !== 'stickers') selectSticker(null);
+  render(); updateGallery();
+  if (s === 'stickers') { buildStickerOverlay(); }
+  if (s === 'print') playPrint();
+  if (window.innerWidth < 980) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => goStage(b.dataset.step));
+$('designNext').onclick = () => goStage('photos');
+$('photosBack').onclick = () => goStage('design');
+$('photosNext').onclick = () => goStage('stickers');
+$('stickersBack').onclick = () => goStage('photos');
+$('stickersNext').onclick = () => goStage('print');
+$('printBack').onclick = () => goStage('stickers');
+$('printEdit').onclick = () => goStage('design');
+
+/* Reset Design (keeps photos + stickers) and Start Over (clears everything) — both undoable */
+const snapshot = () => ({ html, css, shots: shots.slice(), stickers: stickers.map(s => ({ ...s })) });
+function restore(s) { html = s.html; css = s.css; shots = s.shots.slice(); stickers = s.stickers.map(x => ({ ...x })); setEditor(); render(); updateGallery(); if (stage === 'stickers') buildStickerOverlay(); save(); toast('Undone! Everything is back 💖'); }
+$('resetBtn').onclick = () => {
+  const snap = snapshot(); html = INITIAL_HTML; css = INITIAL_CSS; tab = 'html';
+  setEditor(); render(); updateGallery(); save();
+  toast('Design reset to the starter code. Your photos are kept.', { label: 'Undo', fn: () => restore(snap) });
+};
+$('startOverBtn').onclick = () => {
+  const snap = snapshot(); cancelShots = true; stopCamera();
+  html = INITIAL_HTML; css = INITIAL_CSS; tab = 'html'; shots = Array(MAX).fill(null); stickers = []; selectedId = null;
+  setEditor(); goStage('design'); save();
+  toast('Fresh start! Everything was cleared.', { label: 'Undo', fn: () => restore(snap) });
+};
+
+/* =========================================================================
+   Autosave (so a refresh never loses work)
+   ========================================================================= */
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const data = { v: 4, html, css, shots, stickers };
+    try { localStorage.setItem(STORE, JSON.stringify(data)); }
+    catch (e) {
+      try { localStorage.setItem(STORE, JSON.stringify({ ...data, shots: Array(MAX).fill(null) })); } catch (e2) {}
+      if (!quotaWarned) { quotaWarned = true; toast('Your code is auto-saved, but the photos are too big to auto-save. Download your PNG before closing!'); }
+    }
+  }, 500);
+}
+function loadSaved() {
+  try {
+    const s = localStorage.getItem(STORE + '-sound'); if (s === '0') { soundOn = false; $('soundBtn').textContent = '🔇'; }
+    const raw = localStorage.getItem(STORE); if (!raw) return false;
+    const d = JSON.parse(raw); if (!d || typeof d.html !== 'string' || typeof d.css !== 'string') return false;
+    html = d.html; css = d.css;
+    if (Array.isArray(d.shots)) shots = Array.from({ length: MAX }, (_, i) => (d.shots[i] && typeof d.shots[i].src === 'string') ? { src: d.shots[i].src, flip: !!d.shots[i].flip } : null);
+    if (Array.isArray(d.stickers)) stickers = d.stickers.filter(s => s && typeof s.text === 'string').map(s => ({ id: s.id || uid(), type: s.type === 'word' ? 'word' : 'emoji', text: s.text, color: s.color || WORD_COLORS[0], x: +s.x || .5, y: +s.y || .5, size: +s.size || .15, rot: +s.rot || 0 }));
+    return html !== INITIAL_HTML || css !== INITIAL_CSS || shots.some(Boolean) || stickers.length > 0;
+  } catch (e) { return false; }
+}
+
+/* Save / open code */
+function saveBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000); }
+function downloadCode() { saveBlob(new Blob([composed({ withStickers: true, source: true })], { type: 'text/html;charset=utf-8' }), 'my-photo-booth.html'); toast('Saved my-photo-booth.html. Open it anytime with “Open saved code”!'); }
+$('saveCodeBtn').onclick = downloadCode; $('saveFinalBtn').onclick = downloadCode;
+$('loadCodeBtn').onclick = () => { $('loadInput').value = ''; $('loadInput').click(); };
+$('loadInput').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = new DOMParser().parseFromString(await f.text(), 'text/html'), src = d.getElementById('booth-source');
+    const data = src && JSON.parse(src.textContent);
+    if (!data || data.app !== 'gtw-photobooth') throw new Error('not ours');
+    const snap = snapshot();
+    html = String(data.html); css = String(data.css);
+    if (Array.isArray(data.stickers)) stickers = data.stickers.map(s => ({ ...s, id: uid() }));
+    tab = 'html'; setEditor(); render(); updateGallery(); save();
+    toast('Your saved design is back! 🎀', { label: 'Undo', fn: () => restore(snap) });
+  } catch (err) { toast('That file wasn\'t saved from this photo booth. Pick the my-photo-booth.html you downloaded.'); }
+};
+
+/* =========================================================================
+   Camera + uploads
+   ========================================================================= */
+function camMsg(text, kind) { const m = $('camMsg'); m.textContent = text; m.className = 'notice' + (kind ? ' ' + kind : ''); }
+async function startCamera() {
+  if (stream) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    camMsg(IS_SAFARI ? 'Safari can\'t use the camera for files opened from your computer. Open this file in Google Chrome, or click “Upload photos” instead 💖' : 'This browser can\'t use the camera here. Try Google Chrome or Microsoft Edge, or upload photos instead 💖', 'err');
+    return;
+  }
+  camMsg('Asking for camera permission… click “Allow” at the top of your browser.');
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+    const v = $('video'); v.srcObject = stream; await v.play().catch(() => {});
+    camMsg('Camera ready! Your photos stay on this laptop and are never uploaded.', 'ok');
+  } catch (e) {
+    stream = null;
+    const n = e && e.name;
+    camMsg(n === 'NotAllowedError' ? 'Camera permission was blocked. Click the camera icon in the address bar to allow it, then try again. You can also upload photos instead.'
+      : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'No camera was found on this laptop. Upload photos instead 💖'
+      : n === 'NotReadableError' ? 'Another app (Zoom, Teams, Camera…) is using the webcam. Close it and try again.'
+      : 'Couldn\'t start the camera (' + (e && e.message || 'unknown error') + '). You can upload photos instead.', 'err');
+  }
+  updateCamUI();
+}
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('video').srcObject = null; updateCamUI();
+}
+function updateCamUI() {
+  const on = !!stream, full = filledCount() >= slotCount();
+  $('camOff').classList.toggle('hide', on);
+  $('camBtn').textContent = on ? '⏻ Turn camera off' : '📷 Turn on camera';
+  $('camBtn').classList.toggle('primary', !on);
+  $('shootBtn').disabled = !on || busy || boothRunning || full;
+  $('autoBtn').disabled = !on || (busy && !boothRunning) || (full && !boothRunning);
+  $('autoBtn').textContent = boothRunning ? '■ Stop auto booth' : '✨ Auto booth';
+  $('shootBtn').classList.toggle('primary', on && !full);
+  updateGuide();
+}
+$('camBtn').onclick = () => stream ? (cancelShots = true, stopCamera()) : startCamera();
+
+function nextEmpty() { return shots.slice(0, Math.min(slotCount(), MAX)).findIndex(s => !s); }
+let guideSlot = null;
+function updateGuide(i) {
+  if (i === undefined) i = guideSlot !== null ? guideSlot : nextEmpty();
+  const g = $('guide');
+  if (!stream || i < 0) { g.classList.add('hide'); return; }
+  let ar = 260 / 110;
+  try { const el = frame.contentDocument.querySelectorAll('.photo')[i]; const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4) ar = r.width / r.height; } catch (e) {}
+  const base = 4 / 3;
+  if (ar > base) { g.style.width = '100%'; g.style.height = (base / ar * 100) + '%'; } else { g.style.height = '100%'; g.style.width = (ar / base * 100) + '%'; }
+  $('guideLabel').textContent = 'Photo ' + (i + 1);
+  g.classList.remove('hide');
+}
+function capture(i) {
+  const v = $('video'); if (!v.videoWidth) return false;
+  const W = 1024, H = 768, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'), vw = v.videoWidth, vh = v.videoHeight;
+  let sx = 0, sy = 0, sw = vw, sh = vh;
+  if (vw / vh > W / H) { sw = vh * W / H; sx = (vw - sw) / 2; } else { sh = vw * H / W; sy = (vh - sh) / 2; }
+  ctx.translate(W, 0); ctx.scale(-1, 1);           // save it mirrored, exactly like the selfie preview
+  ctx.drawImage(v, sx, sy, sw, sh, 0, 0, W, H);
+  shots[i] = { src: c.toDataURL('image/jpeg', .86), flip: false };
+  return true;
+}
+async function countdown() {
+  const o = $('countdown'), secs = +$('timer').value;
+  o.classList.remove('hide');
+  for (let s = secs; s >= 1; s--) {
+    o.textContent = s; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
+    tone(s === 1 ? 1046 : 784, .09, 'sine', .07);
+    await delay(1000);
+    if (!stream || stage !== 'photos' || cancelShots) { o.classList.add('hide'); return false; }
+  }
+  o.classList.add('hide'); return true;
+}
+function flash() { $('flash').animate([{ opacity: .95 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }); }
+async function shoot(i) {
+  if (!stream || busy || i < 0) return false;
+  busy = true; guideSlot = i; updateCamUI(); updateGallery();
+  const ok = await countdown();
+  if (ok && capture(i)) { flash(); shutter(); }
+  busy = false; guideSlot = null;
+  updateGallery(); updateCamUI(); render(); save();
+  return ok;
+}
+$('shootBtn').onclick = () => { cancelShots = false; shoot(nextEmpty()); };
+$('autoBtn').onclick = async () => {
+  if (boothRunning) { cancelShots = true; return; }
+  if (nextEmpty() < 0) { toast('All slots are full. Clear a photo to retake it.'); return; }
+  boothRunning = true; cancelShots = false; updateCamUI();
+  while (!cancelShots) {
+    const i = nextEmpty(); if (i < 0) break;
+    const ok = await shoot(i); if (!ok || cancelShots) break;
+    if (nextEmpty() >= 0) { $('countdown').textContent = 'next!'; $('countdown').classList.remove('hide'); await delay(900); $('countdown').classList.add('hide'); }
+  }
+  boothRunning = false; cancelShots = false; updateCamUI();
+  if (nextEmpty() < 0) toast('All photos taken! Head to stickers when you\'re ready 🎀');
+};
+
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1280, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', .86));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unsupported')); };
+    img.src = url;
+  });
+}
+async function handleFiles(files, target) {
+  const list = [...(files || [])]; if (!list.length) return;
+  const n = Math.min(slotCount(), MAX);
+  const targets = target !== null && target !== undefined ? [target] : shots.slice(0, n).map((s, i) => s ? -1 : i).filter(i => i >= 0);
+  if (!targets.length) { toast('All photo slots are full. Use “Replace” on a photo to swap it.'); return; }
+  let failed = 0, used = 0;
+  for (const f of list) {
+    if (used >= targets.length) break;
+    try { shots[targets[used]] = { src: await readImage(f), flip: false }; used++; } catch (e) { failed++; }
+  }
+  if (failed) toast(`${failed} picture${failed > 1 ? 's' : ''} couldn't be opened. iPhone HEIC photos may not work, so try a JPG or PNG.`);
+  else if (list.length > targets.length) toast(`Only ${targets.length} empty slot${targets.length > 1 ? 's were' : ' was'} free, so the extra pictures were skipped.`);
+  updateGallery(); updateCamUI(); render(); save();
+}
+$('uploadBtn').onclick = () => { uploadTarget = null; $('fileInput').multiple = true; $('fileInput').value = ''; $('fileInput').click(); };
+$('fileInput').onchange = e => handleFiles(e.target.files, uploadTarget);
+
+function updateGallery() {
+  const g = $('gallery'), n = Math.min(slotCount(), MAX); g.replaceChildren();
+  for (let i = 0; i < n; i++) {
+    const shot = shots[i], box = document.createElement('div');
+    box.className = 'shot' + (shot ? ' filled' : '') + (busy && guideSlot === i ? ' target' : '');
+    box.dataset.idx = i;
+    if (shot) { const im = document.createElement('img'); im.src = shot.src; im.alt = 'Photo ' + (i + 1); if (shot.flip) im.style.transform = 'scaleX(-1)'; box.append(im); }
+    else { const t = document.createElement('span'); t.textContent = busy && guideSlot === i ? '📸 Smile!' : '♡ empty'; box.append(t); }
+    const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = '#' + (i + 1); box.append(badge);
+    const act = document.createElement('div'); act.className = 'shot-actions';
+    const mk = (label, title, fn) => { const b = document.createElement('button'); b.textContent = label; b.title = title; b.disabled = busy || boothRunning; b.onclick = fn; act.append(b); };
+    if (stream) mk(shot ? '📸 Retake' : '📸 Take', 'Take this photo with the camera', () => { cancelShots = false; shoot(i); });
+    mk(shot ? '⬆ Replace' : '⬆ Upload', 'Upload a picture into this slot', () => { uploadTarget = i; $('fileInput').multiple = false; $('fileInput').value = ''; $('fileInput').click(); });
+    if (shot) {
+      mk('↔', 'Flip this photo', () => { shot.flip = !shot.flip; updateGallery(); render(); save(); });
+      mk('✕', 'Clear this photo', () => { const old = shots[i]; shots[i] = null; updateGallery(); updateCamUI(); render(); save(); toast(`Photo #${i + 1} cleared.`, { label: 'Undo', fn: () => { shots[i] = old; updateGallery(); updateCamUI(); render(); save(); } }); });
+    }
+    box.append(act);
+    box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('target'); });
+    box.addEventListener('dragleave', () => box.classList.remove('target'));
+    box.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); box.classList.remove('target'); handleFiles(e.dataTransfer.files, i); });
+    g.append(box);
+  }
+  const f = filledCount();
+  $('shotCount').textContent = `${f} / ${n}`;
+  $('photosNext').disabled = f < n || n < MIN;
+  $('photosNext').classList.toggle('pulse', f >= n && n >= MIN && stage === 'photos');
+  if (stage === 'photos') updateStatus();
+}
+$('gallery').addEventListener('dragover', e => { e.preventDefault(); $('gallery').classList.add('drag'); });
+$('gallery').addEventListener('dragleave', e => { if (!$('gallery').contains(e.relatedTarget)) $('gallery').classList.remove('drag'); });
+$('gallery').addEventListener('drop', e => { e.preventDefault(); $('gallery').classList.remove('drag'); handleFiles(e.dataTransfer.files, null); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+/* =========================================================================
+   Stickers
+   ========================================================================= */
+const uid = () => Math.random().toString(36).slice(2, 9);
+const findSticker = id => stickers.find(s => s.id === id);
+function buildPacks() {
+  Object.keys(PACKS).forEach(p => {
+    const b = document.createElement('button'); b.textContent = { Cute: '🎀 Cute', Tech: '💻 Tech', Sweet: '🧁 Sweet', Words: '💬 Words' }[p];
+    b.onclick = () => { pack = p; buildGrid(); }; b.dataset.pack = p; $('packTabs').append(b);
+  });
+  WORD_COLORS.forEach(c => {
+    const b = document.createElement('button'); b.style.background = c; b.title = 'Sticker color'; b.setAttribute('aria-label', 'Sticker color ' + c);
+    b.onclick = () => { wordColor = c; document.querySelectorAll('#wordColors button').forEach(x => x.classList.toggle('active', x === b)); };
+    $('wordColors').append(b);
+  });
+  $('wordColors').firstChild.classList.add('active');
+  buildGrid();
+}
+function buildGrid() {
+  document.querySelectorAll('#packTabs button').forEach(b => b.classList.toggle('active', b.dataset.pack === pack));
+  const g = $('stickerGrid'); g.replaceChildren(); g.classList.toggle('words', pack === 'Words');
+  PACKS[pack].forEach((t, i) => {
+    const b = document.createElement('button'); b.textContent = t; b.title = 'Add ' + t;
+    if (pack === 'Words') { const c = WORD_COLORS[i % (WORD_COLORS.length - 1)]; b.style.background = c; b.onclick = () => addSticker('word', t, c); }
+    else b.onclick = () => addSticker('emoji', t);
+    g.append(b);
+  });
+}
+function addSticker(type, text, color) {
+  if (stage !== 'stickers') return;
+  if (stickers.length >= 40) { toast('That\'s a lot of stickers! Delete some to add more.'); return; }
+  const s = { id: uid(), type, text, color: color || wordColor, x: .5 + (Math.random() - .5) * .3, y: .35 + Math.random() * .3, size: type === 'word' ? .07 : .16, rot: Math.round((Math.random() - .5) * 24) };
+  stickers.push(s); buildStickerOverlay(); selectSticker(s.id); save(); updateStatus(); tone(1046, .08, 'triangle', .05);
+}
+$('addWord').onclick = () => { const t = $('wordText').value.trim(); if (!t) { $('wordText').focus(); toast('Type some words first ✍️'); return; } addSticker('word', t, wordColor); $('wordText').value = ''; };
+$('wordText').addEventListener('keydown', e => { if (e.key === 'Enter') $('addWord').click(); });
+
+let box = null;
+function stripBox() {
+  try {
+    const d = frame.contentDocument, s = d && d.querySelector('.strip'); if (!s) return null;
+    const r = s.getBoundingClientRect();
+    return { x: frame.offsetLeft + r.left + s.clientLeft, y: frame.offsetTop + r.top + s.clientTop, w: s.clientWidth, h: s.clientHeight };
+  } catch (e) { return null; }
+}
+function styleStickerEl(el, s) {
+  el.style.left = (s.x * 100) + '%'; el.style.top = (s.y * 100) + '%';
+  el.style.fontSize = (s.size * (box ? box.w : 260)) + 'px';
+  el.style.transform = `translate(-50%,-50%) rotate(${s.rot}deg)`;
+  if (s.type === 'word') el.style.setProperty('--c', s.color);
+}
+function buildStickerOverlay() {
+  const layer = $('stickerLayer'); layer.replaceChildren();
+  stickers.forEach(s => {
+    const el = document.createElement('div'); el.className = 'gtw-sticker ' + (s.type === 'word' ? 'word' : 'emoji') + (s.id === selectedId ? ' selected' : '');
+    el.dataset.id = s.id; el.textContent = s.text;
+    const h = document.createElement('span'); h.className = 'sticker-handle'; h.textContent = '↻'; h.title = 'Drag to resize & rotate'; el.append(h);
+    layer.append(el);
+  });
+  layoutStickers();
+}
+function layoutStickers() {
+  box = stripBox(); const layer = $('stickerLayer'); if (!box) return;
+  Object.assign(layer.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' });
+  [...layer.children].forEach(el => { const s = findSticker(el.dataset.id); if (s) styleStickerEl(el, s); });
+}
+function selectSticker(id) {
+  selectedId = id;
+  document.querySelectorAll('#stickerLayer .gtw-sticker').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
+  const s = id && findSticker(id);
+  $('stickerControls').classList.toggle('off', !s);
+  if (s) { $('stSize').value = s.size * 100; $('stRot').value = s.rot; }
+  syncStickerOutputs();
+}
+function syncStickerOutputs() { $('stSizeOut').textContent = Math.round($('stSize').value) + '%'; $('stRotOut').textContent = Math.round($('stRot').value) + '°'; }
+function stickerEl(id) { return document.querySelector(`#stickerLayer .gtw-sticker[data-id="${id}"]`); }
+$('stSize').oninput = () => { const s = findSticker(selectedId); if (!s) return; s.size = $('stSize').value / 100; styleStickerEl(stickerEl(s.id), s); syncStickerOutputs(); save(); };
+$('stRot').oninput = () => { const s = findSticker(selectedId); if (!s) return; s.rot = +$('stRot').value; styleStickerEl(stickerEl(s.id), s); syncStickerOutputs(); save(); };
+$('stDup').onclick = () => { const s = findSticker(selectedId); if (!s) return; const c = { ...s, id: uid(), x: clamp(s.x + .06, 0, 1), y: clamp(s.y + .04, 0, 1) }; stickers.push(c); buildStickerOverlay(); selectSticker(c.id); save(); };
+$('stFront').onclick = () => { const i = stickers.findIndex(s => s.id === selectedId); if (i < 0) return; stickers.push(stickers.splice(i, 1)[0]); buildStickerOverlay(); save(); };
+function deleteSelected() {
+  const i = stickers.findIndex(s => s.id === selectedId); if (i < 0) return;
+  const removed = stickers.splice(i, 1)[0]; buildStickerOverlay(); selectSticker(null); save(); updateStatus();
+  toast('Sticker deleted.', { label: 'Undo', fn: () => { stickers.splice(i, 0, removed); buildStickerOverlay(); selectSticker(removed.id); save(); } });
+}
+$('stDel').onclick = deleteSelected;
+$('clearStickers').onclick = () => {
+  if (!stickers.length) return; const old = stickers.slice(); stickers = []; buildStickerOverlay(); selectSticker(null); save(); updateStatus();
+  toast('All stickers removed.', { label: 'Undo', fn: () => { stickers = old; buildStickerOverlay(); save(); updateStatus(); } });
+};
+
+let drag = null;
+$('stickerLayer').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.gtw-sticker'); if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const s = findSticker(el.dataset.id); if (!s) return;
+  selectSticker(s.id);
+  const lr = $('stickerLayer').getBoundingClientRect(), cx = lr.left + s.x * lr.width, cy = lr.top + s.y * lr.height;
+  if (e.target.closest('.sticker-handle')) drag = { mode: 'spin', s, el, cx, cy, a0: Math.atan2(e.clientY - cy, e.clientX - cx), d0: Math.max(8, Math.hypot(e.clientX - cx, e.clientY - cy)), size0: s.size, rot0: s.rot };
+  else drag = { mode: 'move', s, el, dx: e.clientX - cx, dy: e.clientY - cy, lr };
+  el.setPointerCapture(e.pointerId);
+});
+$('stickerLayer').addEventListener('pointermove', e => {
+  if (!drag) return; const s = drag.s;
+  if (drag.mode === 'move') {
+    const lr = $('stickerLayer').getBoundingClientRect();
+    s.x = clamp((e.clientX - drag.dx - lr.left) / lr.width, 0, 1); s.y = clamp((e.clientY - drag.dy - lr.top) / lr.height, 0, 1);
+  } else {
+    const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx), d = Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy);
+    let rot = drag.rot0 + (a - drag.a0) * 180 / Math.PI; rot = ((rot + 540) % 360) - 180;
+    s.rot = Math.round(rot); s.size = clamp(drag.size0 * d / drag.d0, .03, .6);
+    $('stSize').value = s.size * 100; $('stRot').value = s.rot; syncStickerOutputs();
+  }
+  styleStickerEl(drag.el, s);
+});
+const endDrag = () => { if (drag) { drag = null; save(); } };
+$('stickerLayer').addEventListener('pointerup', endDrag);
+$('stickerLayer').addEventListener('pointercancel', endDrag);
+$('previewWrap').addEventListener('pointerdown', e => { if (stage === 'stickers' && !e.target.closest('.gtw-sticker')) selectSticker(null); });
+document.addEventListener('keydown', e => {
+  if (stage !== 'stickers' || !selectedId) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  const s = findSticker(selectedId); if (!s) return;
+  const step = e.shiftKey ? .04 : .01, moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (moves[e.key]) { e.preventDefault(); s.x = clamp(s.x + moves[e.key][0], 0, 1); s.y = clamp(s.y + moves[e.key][1], 0, 1); styleStickerEl(stickerEl(s.id), s); save(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelected(); }
+});
+
+/* =========================================================================
+   PNG export
+   1) Chrome / Edge / Firefox: render the real HTML+CSS through SVG (best quality)
+   2) Safari or if (1) fails: paint the strip onto a canvas ourselves
+   ========================================================================= */
+function exportScale(w, h) { let s = Math.min(4, Math.max(2, 1000 / w)); if (h * s > 4800) s = 4800 / h; return s; }
+function rewriteRoots(text) {
+  return text.replace(/:root\b/g, '.booth-root').replace(/(^|[\s,{}>+~(])(html|body)(?=[\s,{.:#\[>+~)])/gim, (m, a, b) => a + (b.toLowerCase() === 'html' ? '.booth-root' : '.booth-body'));
+}
+async function viaSVG(d, strip) {
+  const r = strip.getBoundingClientRect(), w = Math.ceil(r.width), h = Math.ceil(r.height); if (!(w > 0 && h > 0)) throw new Error('strip has no size');
+  const sc = exportScale(w, h), W = Math.round(w * sc), H = Math.round(h * sc);
+  const styles = rewriteRoots([...d.querySelectorAll('style')].map(s => s.textContent).join('\n')) +
+    `\n.booth-root{width:${w}px;height:${h}px;overflow:hidden}.booth-body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;width:${w}px!important;display:block!important;background:none!important;border:0!important}.booth-body>.strip{margin:0!important;transform:none!important;width:${w}px!important}`;
+  const clone = strip.cloneNode(true);
+  const body = new XMLSerializer().serializeToString(clone);
+  const xmlEsc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${w} ${h}"><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="booth-root"><style>${xmlEsc(styles)}</style><div class="booth-body">${body}</div></div></foreignObject></svg>`;
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('svg render failed')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  if (img.decode) await img.decode().catch(() => {});
+  await delay(30);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  c.getContext('2d').drawImage(img, 0, 0, W, H);
+  return c.toDataURL('image/png');               // throws if the browser marks the canvas as unsafe
+}
+
+/* ---- Fallback painter ---- */
+function viaPainter(d, strip) {
+  const win = d.defaultView, R = strip.getBoundingClientRect(), w = Math.ceil(R.width), h = Math.ceil(R.height);
+  const sc = exportScale(w, h), c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+  const ctx = c.getContext('2d'); ctx.scale(sc, sc); ctx.translate(-R.left, -R.top);
+  const hasFilter = 'filter' in ctx;
+  const px = v => parseFloat(v) || 0;
+  function radii(cs, r) {
+    return ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(k => {
+      const v = cs['border' + k + 'Radius'].split(' ')[0];
+      const n = v.endsWith('%') ? parseFloat(v) / 100 * Math.min(r.width, r.height) : px(v);
+      return Math.max(0, Math.min(n, r.width / 2, r.height / 2));
+    });
+  }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r[0], y); ctx.lineTo(x + w - r[1], y); ctx.arcTo(x + w, y, x + w, y + r[1], r[1]);
+    ctx.lineTo(x + w, y + h - r[2]); ctx.arcTo(x + w, y + h, x + w - r[2], y + h, r[2]); ctx.lineTo(x + r[3], y + h);
+    ctx.arcTo(x, y + h, x, y + h - r[3], r[3]); ctx.lineTo(x, y + r[0]); ctx.arcTo(x, y, x + r[0], y, r[0]); ctx.closePath();
+  }
+  function splitTop(s) { const out = []; let dpt = 0, cur = ''; for (const ch of s) { if (ch === '(') dpt++; if (ch === ')') dpt--; if (ch === ',' && !dpt) { out.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out; }
+  function gradient(str, r) {
+    const m = /^(linear|radial)-gradient\((.*)\)$/s.exec(str.trim()); if (!m) return null;
+    let parts = splitTop(m[2]), ang = 180, g;
+    const first = parts[0];
+    if (m[1] === 'linear') {
+      const dirs = { 'to top': 0, 'to right': 90, 'to bottom': 180, 'to left': 270, 'to top right': 45, 'to right top': 45, 'to bottom right': 135, 'to right bottom': 135, 'to bottom left': 225, 'to left bottom': 225, 'to top left': 315, 'to left top': 315 };
+      if (/deg$/.test(first)) { ang = parseFloat(first); parts.shift(); } else if (/turn$/.test(first)) { ang = parseFloat(first) * 360; parts.shift(); } else if (/rad$/.test(first)) { ang = parseFloat(first) * 180 / Math.PI; parts.shift(); } else if (dirs[first] !== undefined) { ang = dirs[first]; parts.shift(); }
+      const a = ang * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), len = Math.abs(r.width * dx) + Math.abs(r.height * dy), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      g = ctx.createLinearGradient(cx - dx * len / 2, cy - dy * len / 2, cx + dx * len / 2, cy + dy * len / 2);
+    } else {
+      if (/circle|ellipse|closest|farthest|\bat\b/.test(first)) parts.shift();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(r.width, r.height) / 2);
+    }
+    const stops = parts.map(p => { const mm = /^(.*?)(?:\s+(-?[\d.]+)(%|px))?$/.exec(p); return { color: mm[1], pos: mm[2] !== undefined ? (mm[3] === '%' ? mm[2] / 100 : mm[2] / r.width) : null }; });
+    stops.forEach((s, i) => { if (s.pos === null) s.pos = stops.length === 1 ? 0 : i / (stops.length - 1); });
+    try { stops.forEach(s => g.addColorStop(clamp(s.pos, 0, 1), s.color)); } catch (e) { return null; }
+    return g;
+  }
+  function shadowOf(v) { if (!v || v === 'none') return null; const first = splitTop(v)[0]; if (/inset/.test(first)) return null; const col = (/(rgba?\([^)]*\)|#[0-9a-f]+)/i.exec(first) || [])[1] || 'rgba(0,0,0,.3)'; const n = (first.replace(/(rgba?\([^)]*\)|#[0-9a-f]+)/i, '').match(/-?[\d.]+px/g) || []).map(parseFloat); return { col, x: n[0] || 0, y: n[1] || 0, blur: n[2] || 0, spread: n[3] || 0 }; }
+  function paintBox(el, cs, r, rad) {
+    const sh = shadowOf(cs.boxShadow), bg = cs.backgroundColor, clear = !bg || /rgba\(.*,\s*0\)$/.test(bg) || bg === 'transparent';
+    if (sh) { ctx.save(); ctx.shadowColor = sh.col; ctx.shadowBlur = sh.blur * sc; ctx.shadowOffsetX = (sh.x + 20000) * sc; ctx.shadowOffsetY = sh.y * sc; ctx.fillStyle = '#000'; rr(r.left - 20000 - sh.spread, r.top - sh.spread, r.width + sh.spread * 2, r.height + sh.spread * 2, rad.map(v => v + sh.spread)); ctx.fill(); ctx.restore(); }
+    if (!clear) { ctx.fillStyle = bg; rr(r.left, r.top, r.width, r.height, rad); ctx.fill(); }
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+      const layers = splitTop(cs.backgroundImage).reverse(), sizes = splitTop(cs.backgroundSize || 'auto');
+      layers.forEach((L, i) => { const size = sizes[sizes.length - 1 - i] || 'auto'; if (!/^auto( auto)?$/.test(size.trim())) return; const g = gradient(L, r); if (g) { ctx.fillStyle = g; rr(r.left, r.top, r.width, r.height, rad); ctx.fill(); } });
+    }
+  }
+  function paintBorder(cs, r, rad) {
+    const sides = ['Top', 'Right', 'Bottom', 'Left'].map(k => ({ w: px(cs['border' + k + 'Width']), s: cs['border' + k + 'Style'], c: cs['border' + k + 'Color'] }));
+    const vis = sides.filter(s => s.w > 0 && s.s !== 'none' && s.s !== 'hidden'); if (!vis.length) return;
+    const same = vis.length === 4 && sides.every(s => s.w === sides[0].w && s.s === sides[0].s && s.c === sides[0].c);
+    const setDash = (s, w) => { if (s === 'dashed') { ctx.setLineDash([w * 3, w * 2]); ctx.lineCap = 'butt'; } else if (s === 'dotted') { ctx.setLineDash([0.01, w * 2]); ctx.lineCap = 'round'; } else { ctx.setLineDash([]); ctx.lineCap = 'butt'; } };
+    ctx.save();
+    if (same) {
+      const b = sides[0]; ctx.strokeStyle = b.c;
+      const stroke = (inset, lw) => { ctx.lineWidth = lw; rr(r.left + inset, r.top + inset, r.width - inset * 2, r.height - inset * 2, rad.map(v => Math.max(0, v - inset))); ctx.stroke(); };
+      if (b.s === 'double' && b.w >= 3) { setDash('solid'); stroke(b.w / 6, b.w / 3); stroke(b.w * 5 / 6, b.w / 3); }
+      else { setDash(b.s, b.w); stroke(b.w / 2, b.w); }
+    } else {
+      const L = r.left, T = r.top, Rr = r.left + r.width, B = r.top + r.height;
+      const lines = [[L, T + sides[0].w / 2, Rr, T + sides[0].w / 2], [Rr - sides[1].w / 2, T, Rr - sides[1].w / 2, B], [L, B - sides[2].w / 2, Rr, B - sides[2].w / 2], [L + sides[3].w / 2, T, L + sides[3].w / 2, B]];
+      sides.forEach((s, i) => { if (!(s.w > 0) || s.s === 'none' || s.s === 'hidden') return; ctx.strokeStyle = s.c; ctx.lineWidth = s.w; setDash(s.s, s.w); ctx.beginPath(); ctx.moveTo(lines[i][0], lines[i][1]); ctx.lineTo(lines[i][2], lines[i][3]); ctx.stroke(); });
+    }
+    ctx.restore();
+  }
+  function paintImg(el, cs, r, rad) {
+    if (!el.complete || !el.naturalWidth) return;
+    ctx.save(); rr(r.left, r.top, r.width, r.height, rad); ctx.clip();
+    const iw = el.naturalWidth, ih = el.naturalHeight, fit = cs.objectFit;
+    let sx = 0, sy = 0, sw = iw, sh = ih, dx = r.left, dy = r.top, dw = r.width, dh = r.height;
+    if (fit === 'cover') { const s = Math.max(dw / iw, dh / ih); sw = dw / s; sh = dh / s; sx = (iw - sw) / 2; sy = (ih - sh) / 2; }
+    else if (fit === 'contain') { const s = Math.min(dw / iw, dh / ih); dw = iw * s; dh = ih * s; dx += (r.width - dw) / 2; dy += (r.height - dh) / 2; }
+    if (el.classList.contains('flipped')) { ctx.translate(r.left * 2 + r.width, 0); ctx.scale(-1, 1); }
+    if (hasFilter && cs.filter && cs.filter !== 'none') ctx.filter = cs.filter;
+    ctx.drawImage(el, sx, sy, sw, sh, dx, dy, dw, dh);
+    ctx.restore();
+  }
+  const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter() : null;
+  function paintText(node, cs) {
+    const text = node.data; if (!text.trim() || px(cs.fontSize) === 0 || cs.visibility === 'hidden') return;
+    ctx.save();
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; ctx.fillStyle = cs.color; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    const ts = shadowOf(cs.textShadow); if (ts) { ctx.shadowColor = ts.col; ctx.shadowOffsetX = ts.x * sc; ctx.shadowOffsetY = ts.y * sc; ctx.shadowBlur = ts.blur * sc; }
+    const fm = ctx.measureText('Mg'), fs = px(cs.fontSize);
+    const asc = fm.fontBoundingBoxAscent || fs * .8, desc = fm.fontBoundingBoxDescent || fs * .22;
+    const pieces = seg ? [...seg.segment(text)].map(s => [s.index, s.segment]) : (() => { const a = []; let i = 0; for (const ch of text) { a.push([i, ch]); i += ch.length; } return a; })();
+    const range = d.createRange(), tt = cs.textTransform;
+    for (const [i, g] of pieces) {
+      if (/^\s+$/.test(g)) continue;
+      range.setStart(node, i); range.setEnd(node, i + g.length);
+      const rects = range.getClientRects(); if (!rects.length) continue; const q = rects[0]; if (q.width <= 0 || q.height <= 0) continue;
+      const ch = tt === 'uppercase' ? g.toUpperCase() : tt === 'lowercase' ? g.toLowerCase() : g;
+      ctx.fillText(ch, q.left, q.top + (q.height - (asc + desc)) / 2 + asc);
+    }
+    ctx.restore();
+  }
+  function walk(el) {
+    const cs = win.getComputedStyle(el); if (cs.display === 'none' || el.classList.contains('booth-sticker-layer')) return;
+    const r = el.getBoundingClientRect(), rad = radii(cs, r), vis = cs.visibility !== 'hidden';
+    ctx.save(); const op = parseFloat(cs.opacity); if (op < 1) ctx.globalAlpha *= op;
+    if (vis) { if (el.tagName === 'IMG') paintImg(el, cs, r, rad); else paintBox(el, cs, r, rad); paintBorder(cs, r, rad); }
+    if (/hidden|clip|auto|scroll/.test(cs.overflow) && el !== strip) { rr(r.left, r.top, r.width, r.height, rad); ctx.clip(); }
+    for (const n of el.childNodes) { if (n.nodeType === 3) { if (vis) paintText(n, cs); } else if (n.nodeType === 1) walk(n); }
+    ctx.restore();
+  }
+  walk(strip);
+  // stickers
+  const bx = R.left + strip.clientLeft, by = R.top + strip.clientTop, bw = strip.clientWidth, bh = strip.clientHeight;
+  ctx.save(); rr(R.left, R.top, R.width, R.height, radii(win.getComputedStyle(strip), R)); ctx.clip();
+  stickers.forEach(s => {
+    const fs = s.size * bw; ctx.save(); ctx.translate(bx + s.x * bw, by + s.y * bh); ctx.rotate(s.rot * Math.PI / 180); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (s.type === 'word') {
+      ctx.font = `800 ${fs}px "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif`;
+      const tw = ctx.measureText(s.text).width, bwid = fs * .14, W = tw + fs * 1.5 + bwid * 2, H = fs * 1.74 + bwid * 2;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; rr(-W / 2, -H / 2 + fs * .14, W, H, [H / 2, H / 2, H / 2, H / 2]); ctx.fill();
+      ctx.fillStyle = '#fff'; rr(-W / 2, -H / 2, W, H, [H / 2, H / 2, H / 2, H / 2]); ctx.fill();
+      ctx.fillStyle = s.color; rr(-W / 2 + bwid, -H / 2 + bwid, W - bwid * 2, H - bwid * 2, Array(4).fill(H / 2 - bwid)); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(s.text, 0, fs * .02);
+    } else { ctx.font = `${fs}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillText(s.text, 0, fs * .04); }
+    ctx.restore();
+  });
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+async function makePNG() {
+  const seq = ++pngSeq;
+  await renderAndWait();
+  if (seq !== pngSeq) return null;
+  const d = frame.contentDocument, strip = d && d.querySelector('.strip');
+  if (!strip) return null;
+  await Promise.all([...d.images].map(im => im.decode ? im.decode().catch(() => {}) : null));
+  if (d.fonts && d.fonts.ready) await d.fonts.ready;
+  let url = null;
+  if (!IS_SAFARI) { try { url = await viaSVG(d, strip); } catch (e) { console.warn('SVG export failed, using painter', e); } }
+  if (!url) { try { url = viaPainter(d, strip); } catch (e) { console.warn('Painter failed', e); } }
+  if (seq !== pngSeq) return null;
+  pngData = url; return url;
+}
+$('pngBtn').onclick = async () => {
+  const data = pngData || await makePNG();
+  if (!data) { toast('Sorry, the PNG couldn\'t be made in this browser. Try Google Chrome, or use “Save my code”.'); return; }
+  const a = document.createElement('a'); a.href = data; a.download = 'girly-tech-week-photo-strip.png'; document.body.appendChild(a); a.click(); a.remove();
+  toast('Downloaded! Check your Downloads folder 💖');
+};
+$('paperBtn').onclick = async () => {
+  const data = pngData || await makePNG(); if (!data) return;
+  const sheet = $('printSheet'); sheet.replaceChildren();
+  for (let i = 0; i < 2; i++) { const im = document.createElement('img'); im.src = data; im.alt = 'Photo strip'; sheet.append(im); }
+  await Promise.all([...sheet.images || sheet.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(() => {}) : null));
+  window.print();
+};
+
+/* =========================================================================
+   The printing animation
+   ========================================================================= */
+async function playPrint() {
+  const seq = ++printSeq, out = $('out'), img = $('printedImg'), dev = $('develop'), msg = $('boothMsg'), booth = $('booth');
+  out.getAnimations().forEach(a => a.cancel()); img.getAnimations().forEach(a => a.cancel()); dev.getAnimations().forEach(a => a.cancel());
+  out.style.height = '0px'; $('burst').replaceChildren(); $('pngBtn').classList.remove('pulse');
+  msg.textContent = 'Warming up the printer…'; $('printPill').textContent = '✦ Your photo strip is printing'; $('rightHint').textContent = 'Printing…'; $('exportMsg').textContent = 'Preparing your photo strip…'; $('exportMsg').className = 'notice';
+  const data = await makePNG();
+  if (seq !== printSeq || stage !== 'print') return;
+  if (!data) { msg.textContent = 'Oops, the printer jammed 🙈'; $('exportMsg').textContent = 'The PNG couldn\'t be made in this browser. Try Google Chrome, or use “Save my code”.'; $('exportMsg').className = 'notice err'; return; }
+  img.src = data; if (img.decode) await img.decode().catch(() => {});
+  if (seq !== printSeq) return;
+  const H = $('printed').offsetHeight;
+  $('exportMsg').textContent = 'Your strip is ready! Download it, or print it again for the fun of it ✨'; $('exportMsg').className = 'notice ok';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { out.style.height = H + 'px'; dev.style.opacity = 0; img.style.filter = 'none'; msg.textContent = 'Ta-da! Your strip is ready 💖'; $('printPill').textContent = '✦ Your photo strip is ready!'; return; }
+  const dark = 'brightness(.4) sepia(.85) contrast(.7) blur(1.5px)';
+  img.style.filter = dark; dev.style.opacity = '.85';
+  msg.textContent = 'Printing your strip…'; booth.classList.add('printing');
+  const dur = Math.round(Math.min(4600, 2000 + H * 2.6));
+  printerSound(dur);
+  const a = out.animate([{ height: '0px' }, { height: H + 'px' }], { duration: dur, easing: `steps(${Math.round(dur / 85)}, end)`, fill: 'forwards' });
+  try { await a.finished; } catch (e) { return; }
+  if (seq !== printSeq) return;
+  out.style.height = H + 'px'; a.cancel(); booth.classList.remove('printing');
+  msg.textContent = 'Developing… ✨';
+  const d1 = img.animate([{ filter: dark }, { filter: 'brightness(1) sepia(0) contrast(1) blur(0px)' }], { duration: 2600, easing: 'ease-out', fill: 'forwards' });
+  const d2 = dev.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 2300, easing: 'ease-in', fill: 'forwards' });
+  try { await d1.finished; } catch (e) { return; }
+  if (seq !== printSeq) return;
+  img.style.filter = 'none'; dev.style.opacity = '0'; d1.cancel(); d2.cancel();
+  chime(); burst(); msg.textContent = 'Ta-da! Your strip is ready 💖'; $('printPill').textContent = '✦ Your photo strip is ready!'; $('rightHint').textContent = 'Fresh out of the booth';
+  $('pngBtn').classList.add('pulse');
+}
+function burst() {
+  const b = $('burst'), p = $('printed'), br = $('booth').getBoundingClientRect(), pr = p.getBoundingClientRect();
+  const cx = pr.left - br.left + pr.width / 2, cy = pr.top - br.top + Math.min(pr.height / 2, 200);
+  ['✨', '💖', '⭐', '🎀', '✨', '💕', '🌸', '✦', '💫', '♡', '✨', '💖'].forEach((t, i) => {
+    const s = document.createElement('span'); s.textContent = t; s.style.left = cx + 'px'; s.style.top = cy + 'px'; b.append(s);
+    const ang = (i / 12) * Math.PI * 2, dist = 120 + Math.random() * 60;
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(1.1)`, opacity: 0 }], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+  });
+}
+$('replayBtn').onclick = () => playPrint();
+
+/* =========================================================================
+   Start!
+   ========================================================================= */
+const restored = loadSaved();
+INIT = { bg: cssValue(INITIAL_CSS, 'background'), ac: cssValue(INITIAL_CSS, 'accent'), ff: allValues(INITIAL_CSS, 'font-family'), br: allValues(INITIAL_CSS, 'border-radius'), bd: allValues(INITIAL_CSS, 'border') };
+buildPacks(); setEditor(); updateGallery(); updateCamUI(); render(); booted = true;
+if (restored) toast('Welcome back! Your design was restored 💖', { label: 'Start fresh', fn: () => $('startOverBtn').click() });
+window.addEventListener('beforeunload', () => { if (stream) stream.getTracks().forEach(t => t.stop()); });
+</script>
+</body>
+</html>
