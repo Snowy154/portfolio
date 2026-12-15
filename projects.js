@@ -212,7 +212,7 @@ window.PORTFOLIO = {
       notes: "the demo is exactly 15 clicks",
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
-      demo: null,
+      demo: { type: "iframe", src: "demos/well-known/WellKnown.html" },
       review: ["role", "contributions", "year"]
     },
 
