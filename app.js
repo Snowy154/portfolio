@@ -649,9 +649,11 @@
     if (d.type === "video") return videoEmbed(d.src);
     if (d.type === "link") return `<a class="btn" href="${esc(d.src)}" target="_blank" rel="noopener">${I.play} Open demo</a>`;
     // sandboxed iframe: scripts allowed, but no top navigation, popups or forms escaping the frame
-    const sandbox = "allow-scripts allow-downloads allow-pointer-lock" + (d.sameOrigin ? " allow-same-origin" : "");
+    // camera demos need a real origin, or the browser refuses getUserMedia ("Invalid security origin")
+    const sandbox = "allow-scripts allow-downloads allow-pointer-lock allow-modals" + (d.sameOrigin || d.camera ? " allow-same-origin" : "");
     return `<div class="demo-card"><div class="demo-frame"><iframe data-demo src="about:blank" data-src="${esc(d.src)}" title="${esc(p.title)} demo" sandbox="${sandbox}" allow="${d.camera ? "camera; microphone;" : ""} fullscreen" loading="lazy"></iframe></div>
       <footer><button class="btn small" type="button" data-launch>${I.play} Launch demo</button><button class="btn ghost small" type="button" data-fullscreen>${I.expand} Full screen</button>
+      <a class="btn ghost small" href="${esc(d.src)}" target="_blank" rel="noopener">${I.link} Open in new tab</a>
       ${p.links.source ? `<a class="btn ghost small" href="${esc(p.links.source)}" download>${I.download} Source</a>` : ""}<span class="faint mono">runs in a sandboxed frame</span></footer></div>`;
   }
   function bindDemo() {
