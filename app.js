@@ -1030,7 +1030,7 @@
     let el, out, input, open = false;
     const hist = store.get("workshop.termhist", []); let hi = hist.length;
     const print = (html, cls = "") => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
-    const PAGES = { home: "", archive: "archive", projects: "archive", workbench: "workbench", capabilities: "capabilities", skills: "capabilities", about: "about", playground: "playground", demos: "playground", timeline: "timeline", summary: "summary", studio: "studio" };
+    const PAGES = { home: "", archive: "archive", projects: "archive", workbench: "workbench", capabilities: "capabilities", skills: "capabilities", about: "about", playground: "playground", demos: "playground", timeline: "timeline", summary: "summary" };
     const CMDS = {
       help: () => print(`<span class="ok">available commands</span>
   ls [category]        list projects (try: ls embedded)
