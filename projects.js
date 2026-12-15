@@ -17,13 +17,13 @@ window.PORTFOLIO = {
     name: "Farah Almejadi",
     short: "Farah",          // used in "Farah's Workshop", greetings, page titles
     handle: "farah",         // terminal prompt: farah@workshop
-    roles: "Robotics enthusiast · Frontend developer",
+    roles: "Frontend & hardware prototyping",
     title: "Computer Engineering student · American University of Kuwait",
     headline: "From ideas to working systems.",
     intro:
       "I build, experiment and solve problems across software, hardware and artificial intelligence. My work combines engineering fundamentals, rapid prototyping and AI-assisted development to turn ideas into functional solutions.",
     bio: [
-      "I'm a Computer Engineering student at the American University of Kuwait and an executive member of ACM, where I lead and build hands-on technical projects: robots, 3D-printed machines and the projects behind our workshops.",
+      "I'm a Computer Engineering student at the American University of Kuwait and an executive member of ACM, where I lead and build hands-on technical projects: robots, 3D-printed machines and the projects behind our workshops, including all four I taught at Girly Tech Week.",
       "Before engineering I earned a diploma in Computer Maintenance, which is where I learned to take hardware apart, troubleshoot it and put it back together working.",
       "Today most of my work sits where code meets something physical: microcontrollers driving servos, browser interfaces talking to hardware, and web apps built with a frontend developer's eye. I use AI-assisted development deliberately, and I'm honest about which parts are mine."
     ],
@@ -36,13 +36,13 @@ window.PORTFOLIO = {
     ],
     languages: ["Arabic (native)", "English (fluent)"],
     education: [
-      { degree: "Bachelor of Engineering (BE) in Computer Engineering", school: "American University of Kuwait", dates: "Sept 2020 – present" },
+      { degree: "Bachelor of Engineering (BE) in Computer Engineering", school: "American University of Kuwait", dates: "Sept 2020 – expected 2028", note: "Coursework: Java, Operating Systems, Database Systems, Software Engineering" },
       { degree: "Diploma in Computer Maintenance", school: "The Higher Institute of Telecommunication and Navigation, PAAET", dates: "Sept 2017 – Dec 2019", note: "GPA 3.1 / 4.0" }
     ],
     about: {
       leadership: [
         "Active member and executive of ACM (Association for Computing Machinery) at the American University of Kuwait.",
-        "Builds projects for ACM hands-on workshops, including the rotating Smart Sprout."
+        "Built and taught all four Girly Tech Week workshops at AUK ACM (2026): Interactive Photo Booth, Code Your Memories, Smart Sprout and the Flapping Butterfly Hair Clip."
       ],
       programmes: [
         "KFAS Korea AI in Action 2026, in collaboration with Korea University. The programme sprint produced Well-Known."
@@ -53,7 +53,6 @@ window.PORTFOLIO = {
       ],
       experience: [
         { role: "Volunteer", org: "IEEE EDUCON 2023 Conference", dates: "2023", note: "Received a Certificate of Appreciation from the Dean of Engineering and Applied Sciences, AUK" },
-        { role: "Usher", org: "LOYAC (February Concerts)", dates: "Feb – Mar 2023" },
         { role: "Front Desk Assistant", org: "Public Authority for Applied Education and Training HQ, Adiliya", dates: "Jun – Aug 2019" }
       ],
       certificates: [
@@ -67,8 +66,8 @@ window.PORTFOLIO = {
     },
     links: {
       email: "farah.almejadi@gmail.com",
-      linkedin: "",          // TODO: paste your LinkedIn URL
-      github: "",            // TODO: paste your GitHub profile URL
+      linkedin: "https://www.linkedin.com/in/farah-almejadi-a12b10277/",
+      github: "https://github.com/snowy154",
       resume: "assets/resume.pdf" // TODO: drop your CV PDF at this path
     }
   },
@@ -157,7 +156,7 @@ window.PORTFOLIO = {
       methodology: ["AI-Assisted Development", "Rapid Prototyping"],
       context: "Built during the KFAS Korea AI in Action 2026 programme sprint (with Korea University) for an audience of Kuwaiti oil-and-gas professionals.",
       team: "team",
-      role: "",
+      role: "Developer on the team: built the interactive prototype.",
       problem:
         "Well problems are usually caught when one parameter crosses a fixed threshold, often too late to plan a cheap intervention. Abnormal combinations of values that are individually 'normal' go unnoticed.",
       objectives: [
@@ -213,7 +212,7 @@ window.PORTFOLIO = {
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
       demo: { type: "iframe", src: "demos/well-known/WellKnown.html" },
-      review: ["role", "contributions", "year"]
+      review: ["contributions"]
     },
 
     /* ------------------------------------------------------------------ 02 */
@@ -225,7 +224,7 @@ window.PORTFOLIO = {
       summary:
         "A browser-based photo booth: live webcam preview, countdown, multi-shot capture, greyscale filters, customisable photo strips with stickers, a virtual printing animation, sound effects and image export.",
       status: "complete",
-      year: null,
+      year: 2026,
       featured: true,
       visibility: "public",
       icon: "camera",
@@ -235,7 +234,7 @@ window.PORTFOLIO = {
       technologies: ["Webcam (browser media APIs)", "Image export"],
       hardware: [],
       methodology: [],
-      context: "",
+      context: "Built and taught as a hands-on workshop at Girly Tech Week, AUK ACM.",
       team: null,
       role: "",
       problem: "",
@@ -256,7 +255,7 @@ window.PORTFOLIO = {
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
       demo: { type: "iframe", src: "demos/photo-booth/gtw_photo_booth.html", camera: true, sameOrigin: true }, /* e.g. { type: "iframe", src: "demos/photo-booth/index.html" } */
-      review: ["status", "year", "methodology", "team", "role"]
+      review: ["status", "methodology", "team"]
     },
 
     /* ------------------------------------------------------------------ 03 */
@@ -268,7 +267,7 @@ window.PORTFOLIO = {
       summary:
         "An interactive digital scrapbook and beginner coding app. Visitors decorate multi-page scrapbooks while learning HTML, CSS and JavaScript through small activities, then export the result.",
       status: "complete",
-      year: null,
+      year: 2026,
       featured: false,
       visibility: "public",
       icon: "scrapbook",
@@ -285,12 +284,12 @@ window.PORTFOLIO = {
         "Interactive memory elements",
         "Export functionality"
       ],
-      context: "", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: [], lessons: [], future: [],
+      context: "Built and taught as a hands-on workshop at Girly Tech Week, AUK ACM.", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: [], lessons: [], future: [],
       notes: "",
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
       demo: { type: "iframe", src: "demos/code-your-memories/code-your-memories.html", sameOrigin: true },
-      review: ["status", "year", "context", "methodology"]
+      review: ["status", "methodology"]
     },
 
     /* ------------------------------------------------------------------ 04 */
@@ -313,7 +312,7 @@ window.PORTFOLIO = {
       hardware: ["ESP32-C3 Super Mini", "MG90S continuous-rotation servo (signal on GPIO 4)", "Custom 3D-printed enclosure"],
       methodology: ["Hardware-Software Integration", "AI-Assisted Development"],
       context:
-        "Also adapted into an ACM workshop for students with no coding background: each student builds a sprout and flashes one of four motion patterns straight from a web page.",
+        "Built and taught as a hands-on workshop at Girly Tech Week, AUK ACM, for students with no coding background: each student built a sprout and flashed one of four motion patterns straight from a web page.",
       team: null,
       role: "",
       problem:
@@ -344,7 +343,7 @@ window.PORTFOLIO = {
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
       demo: null,
-      review: ["year", "status", "contributions", "context"]
+      review: ["status", "contributions"]
     },
 
     /* ------------------------------------------------------------------ 05 */
@@ -354,25 +353,25 @@ window.PORTFOLIO = {
       title: "Flapping Butterfly Hair Clip",
       tagline: "Wings that ease in and ease out.",
       summary:
-        "A programmable motorised wearable: an SG90 servo flaps a butterfly's wings with eased, natural-looking motion using the ServoEasing library on an Arduino.",
+        "A programmable motorised wearable: an SG90 servo flaps a butterfly's wings with eased, natural-looking motion using the ServoEasing library, driven by an ESP32 inside a 3D-printed clip.",
       status: "prototype",
-      year: null,
+      year: 2026,
       featured: false,
       visibility: "public",
       icon: "butterfly",
       color: "lavender",
-      categories: ["Embedded Systems", "Electronics", "Personal Experiments"],
+      categories: ["Embedded Systems", "Electronics", "CAD & 3D Printing", "Personal Experiments"],
       languages: ["C++"],
-      technologies: ["Arduino", "ServoEasing library"],
-      hardware: ["Arduino", "SG90 servo motor"],
+      technologies: ["ESP32", "ServoEasing library", "3D printing"],
+      hardware: ["ESP32", "SG90 servo motor", "3D-printed parts"],
       methodology: ["Hardware-Software Integration", "Rapid Prototyping"],
       features: ["Smooth eased wing motion", "Wearable form factor"],
-      context: "", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Mechanical prototyping"], lessons: [], future: [],
+      context: "Built and taught as a hands-on workshop at Girly Tech Week, AUK ACM.", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Mechanical prototyping"], lessons: [], future: [],
       notes: "",
       media: { images: [], videos: [] },
       links: { github: "", live: "", source: "" },
       demo: null,
-      review: ["status", "year"]
+      review: ["status"]
     },
 
     /* ------------------------------------------------------------------ 06 */
@@ -403,7 +402,7 @@ window.PORTFOLIO = {
       summary:
         "A fully functional arcade gaming machine built around a Raspberry Pi, combining hardware assembly, physical controls, enclosure design and software configuration for a retro gaming experience.",
       status: "complete",
-      year: null, featured: true, visibility: "public",
+      year: 2023, featured: true, visibility: "public",
       icon: "joystick", color: "blue",
       categories: ["Embedded Systems", "Electronics", "Game Development", "Personal Experiments"],
       languages: [], technologies: ["Raspberry Pi"],
@@ -414,7 +413,7 @@ window.PORTFOLIO = {
       team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Hardware assembly", "Integration"], lessons: [], future: [],
       notes: "",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["year", "team", "technologies"]
+      review: ["team", "technologies"]
     },
 
     /* ------------------------------------------------------------------ 08 */
@@ -425,15 +424,15 @@ window.PORTFOLIO = {
       tagline: "Learning about meteors by dodging them.",
       summary: "An educational game developed for the NASA Space Apps Challenge.",
       status: "complete",
-      year: null, featured: false, visibility: "public",
+      year: 2025, featured: false, visibility: "public",
       icon: "meteor", color: "blue",
       categories: ["Game Development", "Software Development"],
       languages: [], technologies: [], hardware: [], methodology: [],
-      context: "NASA Space Apps Challenge (participated in 2024 and 2025).",
+      context: "NASA Space Apps Challenge 2025.",
       features: [], team: "team", role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: [], lessons: [], future: [],
       notes: "",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["status", "year", "team", "languages"]
+      review: ["status", "languages"]
     },
 
     /* ------------------------------------------------------------------ 09 */
@@ -502,7 +501,7 @@ window.PORTFOLIO = {
       summary:
         "An automated flag-waving robot designed and built as a team, integrating mechanical design with programming to produce synchronised movements.",
       status: "complete",
-      year: null, featured: false, visibility: "public",
+      year: 2023, featured: false, visibility: "public",
       icon: "flag", color: "gold",
       categories: ["Robotics", "Embedded Systems"],
       languages: [], technologies: [], hardware: [],
@@ -514,7 +513,7 @@ window.PORTFOLIO = {
       problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Mechanical design", "Integration"], lessons: [], future: [],
       notes: "",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["year", "role", "hardware"]
+      review: ["role", "hardware"]
     },
 
     /* ------------------------------------------------------------------ 13 */
@@ -526,7 +525,7 @@ window.PORTFOLIO = {
       summary:
         "A capsule-toy dispensing machine taken from a complete 3D model in CAD software through printing to a working, assembled machine: a full design-to-production workflow.",
       status: "complete",
-      year: null, featured: true, visibility: "public",
+      year: 2025, featured: true, visibility: "public",
       icon: "capsule", color: "lavender",
       categories: ["CAD & 3D Printing", "Personal Experiments"],
       languages: [], technologies: ["CAD software", "3D printing"],
@@ -539,7 +538,7 @@ window.PORTFOLIO = {
       team: null, role: "", objectives: [], debugging: [], testing: "", contributions: ["Concept development", "Mechanical design", "Hardware assembly"], lessons: [], future: [],
       notes: "designed → printed → assembled",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["year", "team", "technologies"]
+      review: ["team", "technologies"]
     },
 
     /* ------------------------------------------------------------------ 14 */
@@ -571,17 +570,17 @@ window.PORTFOLIO = {
       summary:
         "VEX robotics competition work representing the American University of Kuwait at the Kuwait National Robotics Competition (KNRC), covering mechanical design, programming, system integration and technical presentation. The team won the Best Design Award for robot design and documentation.",
       status: "complete",
-      year: null, featured: true, visibility: "public",
+      year: 2024, featured: true, visibility: "public",
       icon: "robot", color: "blue",
       categories: ["Robotics", "Embedded Systems"],
       languages: [], technologies: ["VEX Robotics"], hardware: [], methodology: ["Hardware-Software Integration"],
-      context: "Kuwait National Robotics Competition (KNRC), VEX Robotics Division, representing AUK.",
+      context: "Kuwait National Robotics Competition (KNRC) 2024, VEX Robotics Division, representing AUK.",
       team: "team",
       features: ["Best Design Award: KNRC, VEX Robotics Division", "Robot design and engineering documentation", "Technical presentation to judges"],
       role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Mechanical design", "System design"], lessons: [], future: [],
       notes: "best design award",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["year", "role", "contributions"]
+      review: ["role", "contributions"]
     },
 
     /* ------------------------------------------------------------------ 16 */
@@ -604,40 +603,7 @@ window.PORTFOLIO = {
       notes: "",
       media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
       review: ["visibility", "year"]
-    },
-
-    /* ------------------------------------------------------- planned ideas */
-    {
-      id: "nfc-child-safety",
-      number: "17",
-      title: "NFC Child Safety Platform",
-      tagline: "An idea on the whiteboard.",
-      summary: "Planned: an AI-enhanced, NFC-based child safety platform, developed as a project idea in the KFAS Korea AI in Action programme.",
-      status: "planned",
-      year: null, featured: false, visibility: "public",
-      icon: "nfc", color: "lavender",
-      categories: ["Artificial Intelligence", "IoT"],
-      languages: [], technologies: ["NFC"], hardware: [], methodology: [],
-      features: [], context: "KFAS Korea AI in Action programme idea.", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Concept development"], lessons: [], future: [],
-      notes: "",
-      media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["visibility"]
-    },
-    {
-      id: "soil-irrigation-ai",
-      number: "18",
-      title: "Soil & Irrigation AI",
-      tagline: "Food security, one sensor at a time.",
-      summary: "Planned: a soil-monitoring and irrigation AI system aimed at food security, developed as a project idea in the KFAS Korea AI in Action programme.",
-      status: "planned",
-      year: null, featured: false, visibility: "public",
-      icon: "plant", color: "sage",
-      categories: ["Artificial Intelligence", "IoT", "Embedded Systems"],
-      languages: [], technologies: [], hardware: [], methodology: [],
-      features: [], context: "KFAS Korea AI in Action programme idea.", team: null, role: "", problem: "", objectives: [], challenges: [], debugging: [], testing: "", contributions: ["Concept development"], lessons: [], future: [],
-      notes: "",
-      media: { images: [], videos: [] }, links: { github: "", live: "", source: "" }, demo: null,
-      review: ["visibility"]
     }
+
   ]
 };
